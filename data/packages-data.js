@@ -1,32 +1,27 @@
 /* =========================================================
-   AURA STUDIO — SOCIAL MEDIA PACKAGES
-   No prices are shown. Each "Get this package" button opens
-   WhatsApp with the package name already written.
+   AURA STUDIO — BUILD YOUR OWN SOCIAL MEDIA PACKAGE
+   Customers choose what they need each month and send it to
+   you on WhatsApp. No prices are shown: you reply with a price.
 
-   platforms  Any of "Facebook", "TikTok", "Instagram"
-   includes   One line per item.
-              Anything with [square brackets] is NOT shown on the website
-              yet. Replace the brackets with real text, e.g.
-              "[Number] post designs each month"  ->  "12 post designs each month"
-              While a package still has bracketed lines, visitors see
-              "Ask us on WhatsApp for the full details" instead.
-   Delete a whole { … } block to remove a package; copy one to add more.
+   platforms  Pages they can choose. on: true = already ticked
+   amounts    Things they choose a number of.
+              start = the number shown first, max = the highest allowed
+   extras     Optional things they can tick
    ========================================================= */
 
-window.PACKAGES = [
-  {
-    name: "Starter",
-    platforms: ["Facebook"],
-    includes: ["[Number] post designs each month", "Captions and hashtags", "[Other items]"]
-  },
-  {
-    name: "Growth",
-    platforms: ["Facebook", "TikTok"],
-    includes: ["[Number] post designs each month", "[Number] TikTok videos each month", "Captions and hashtags"]
-  },
-  {
-    name: "Premium",
-    platforms: ["Facebook", "TikTok", "Instagram"],
-    includes: ["[Number] post designs each month", "[Number] short videos each month", "Captions and hashtags", "[Other items]"]
-  }
-];
+window.PACKAGE_BUILDER = {
+  platforms: [
+    { name: "Facebook", on: true },
+    { name: "Instagram", on: false },
+    { name: "TikTok", on: false }
+  ],
+  amounts: [
+    { one: "post design", many: "post designs", title: "Post designs", start: 8, max: 60 },
+    { one: "short video", many: "short videos", title: "Short videos", start: 2, max: 30 }
+  ],
+  extras: [
+    { name: "Captions and hashtags", on: true },
+    { name: "Promotional designs", on: false },
+    { name: "Campaign creatives", on: false }
+  ]
+};

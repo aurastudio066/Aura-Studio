@@ -13,7 +13,7 @@ Everything you need to update the site yourself and put it online. You only ever
 | `index.html` | Main page: first screen and the seven glass boxes |
 | `about.html` | About, why choose us, our process |
 | `services.html` | Services, design categories, recent work |
-| `papers.html` | Tute packs with prices |
+| `papers.html` | Tute packs: subjects first, then the details of one subject |
 | `typing.html` | Typing service and typing samples |
 | `social.html` | Social media, reels, build your own package |
 | `contact.html` | Contact details and message form |

@@ -72,7 +72,7 @@ Everything you need to update the site yourself and put it online. You only ever
 
 ### Change papers and tutes prices
 
-Open `data/study-packs-data.js`. Type prices as plain numbers, like `now: 10500`. The "Save Rs." amount is worked out for you.
+Open `data/study-packs-data.js`. Type prices as plain numbers, like `now: 10500`. The "Save Rs." amount is worked out for you. The subjects show in the same order as in the file, under the title written in `group`.
 
 ---
 

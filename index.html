@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aura Studio | Creative Design &amp; Digital Solutions</title>
 <meta name="description" content="Aura Studio provides professional graphic design, typesetting, social media and digital creative solutions for businesses, educators and individuals.">
-<meta name="theme-color" content="#240046">
+<meta name="theme-color" content="#10002B">
 
 <!-- Link previews on Facebook, WhatsApp and other apps.
      When you have a domain, change the two "content" addresses below to full
@@ -49,7 +49,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Manrope:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=5">
 <link rel="stylesheet" href="css/layout.css?v=5">
-<link rel="stylesheet" href="css/home.css?v=5">
+<link rel="stylesheet" href="css/home.css?v=6">
+<link rel="stylesheet" href="css/glass.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -109,12 +110,13 @@
         <a class="btn btn-ink-line" href="#contact">Contact Aura Studio</a>
       </div>
     </div>
-    <div class="hero-work" aria-hidden="true">
-      <svg class="emblem" viewBox="0 0 1000 1000"><path class="piece" d="M192.15 893.99A500 500 0 1 1 807.85 893.99L500 92Z"/><path class="piece" d="M364.39 702L635.61 702L728.74 944.61A500 500 0 0 1 271.26 944.61Z"/><path class="spark" d="M500 348.72L611.81 640L388.19 640Z"/></svg>
+    <div class="hero-work">
+      <svg class="emblem" viewBox="0 0 1000 1000" aria-hidden="true"><defs><linearGradient id="g-piece" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D4EDD"/><stop offset="1" stop-color="#3C096C"/></linearGradient><linearGradient id="g-spark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DEFF"/><stop offset="1" stop-color="#C77DFF"/></linearGradient></defs><path class="piece" d="M192.15 893.99A500 500 0 1 1 807.85 893.99L500 92Z"/><path class="piece" d="M364.39 702L635.61 702L728.74 944.61A500 500 0 0 1 271.26 944.61Z"/><path class="spark" d="M500 348.72L611.81 640L388.19 640Z"/></svg>
       <figure class="card c-tute"><img src="images/typesetting/thumb/sm-cmaths-vectors-forces-p06.webp" alt="" width="600" height="849" fetchpriority="high"></figure>
       <figure class="card c-a float-1"><img src="images/portfolio/thumb/al-chemistry-2028-launch.webp" alt="" width="640" height="800" fetchpriority="high"></figure>
       <figure class="card c-b"><img src="images/portfolio/thumb/lumora-guest-card.webp" alt="" width="566" height="800"></figure>
       <figure class="card c-c float-2"><img src="images/portfolio/thumb/restaurant-delivery-poster.webp" alt="" width="533" height="800"></figure>
+      <a class="hero-video" href="portfolio.html#p-reel-aura-services"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></i><span>Watch our video<small>51 seconds</small></span></a>
     </div>
   </div>
 </section>
@@ -215,8 +217,11 @@
       <div class="reels" id="reels"></div>
       <a class="btn btn-ink-line reels-all" href="portfolio.html#video">See all videos</a>
     </div>
-    <h3 class="pk-title pk-packages">Social media packages</h3>
-    <div class="packages" id="packages"></div>
+    <div id="builder-block">
+      <h3 class="pk-title">Build your own package</h3>
+      <p class="pb-lede">Choose what you need each month. Send it to us on WhatsApp and we'll reply with a price.</p>
+      <form class="pb" id="builder" novalidate></form>
+    </div>
     <div class="soc-cta">
       <p>Need someone to handle your creative content?</p>
       <a class="btn btn-primary js-wa" data-msg="Hi Aura Studio, I'd like help with my social media pages." href="#" target="_blank" rel="noopener"><span class="i-wa"></span>Talk to Aura Studio</a>
@@ -321,12 +326,12 @@
 
 <script src="data/site-config.js"></script>
 <script src="data/services-data.js?v=5"></script>
-<script src="data/packages-data.js"></script>
+<script src="data/packages-data.js?v=6"></script>
 <script src="data/study-packs-data.js"></script>
 <script src="data/portfolio-data.js?v=3"></script>
 <script src="data/typesetting-data.js?v=4"></script>
 <script src="js/icons.js"></script>
 <script src="js/common.js"></script>
-<script src="js/home.js?v=3"></script>
+<script src="js/home.js?v=6"></script>
 </body>
 </html>

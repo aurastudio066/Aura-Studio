@@ -14,6 +14,7 @@ Everything you need to update the site yourself and put it online. You only ever
 | `portfolio.html` | Full portfolio with filters and lightbox |
 | `data/` | **All the content you'll edit**: contact details, designs, services, packages |
 | `css/tokens.css` | Colours and fonts |
+| `css/glass.css` | The glass look: background light, glass cards, buttons |
 | `images/portfolio/` | Your designs: `full/` (about 2000 px) and `thumb/` (about 800 px) |
 | `images/typesetting/` | Preview pages from typesetting documents |
 | `images/logo/` | Your logo kit and app icons |
@@ -152,6 +153,8 @@ Open `css/tokens.css`. All colours are at the top:
 
 Change a value and it changes everywhere. The full palette is listed at the top of the file.
 
+The glass cards, the glowing background and the light purple buttons are in `css/glass.css`. The site now always uses the dark purple look, on every phone and computer. To go back to the old flat look, follow the note at the top of that file.
+
 ---
 
 ## 8. Change text
@@ -172,15 +175,15 @@ Each section in `index.html` starts with a comment like `<!-- 3. ABOUT -->`, so 
 
 ---
 
-## 9. Fill in your social media packages
+## 9. Change the "Build your own package" choices
 
-Open `data/packages-data.js`. Anything in **[square brackets]** is hidden from visitors until you replace it:
+Customers choose their own social media package and send it to you on WhatsApp. Open `data/packages-data.js` to change what they can choose:
 
-```js
-    includes: ["12 post designs each month", "4 TikTok videos each month", "Captions and hashtags"],
-```
+- `platforms`: the pages they can pick.
+- `amounts`: posts and videos. `start` is the number shown first and `max` is the highest they can choose.
+- `extras`: other things they can add.
 
-While a package still has bracketed lines, visitors see *"Ask us on WhatsApp for the full details"*. No prices are shown anywhere.
+No prices are shown. You reply on WhatsApp with a price.
 
 ---
 

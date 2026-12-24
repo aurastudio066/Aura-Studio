@@ -189,6 +189,7 @@ html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
 
 /* ---------- Tute packs: subjects first, then one subject's details ---------- */
 .tiles[hidden]{display:none}
+.subject-group+.subject-group{margin-top:44px}
 .tile-pic.poster{height:auto;aspect-ratio:4/3;display:block}
 .tile-pic.poster img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s var(--ease)}
 .pack-back{margin:0 0 20px}
@@ -200,7 +201,7 @@ html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
 .pack-poster img{width:100%;height:auto;border-radius:18px}
 #papers-title:focus{outline:none}
 @media (max-width:979px){.subjects li:last-child:nth-child(odd) .poster{aspect-ratio:8/3}}
-@media (min-width:980px){.tiles.subjects li,.tiles.subjects li:nth-child(n+5){grid-column:span 4}.pack-view{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}.pack-view .pack{padding:36px}.pack-view .pack-points li{font-size:16px}}
+@media (min-width:980px){.tiles.subjects li{grid-column:span 3}.tiles.subjects .tile b{font-size:1.4rem}.pack-view{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}.pack-view .pack{padding:36px}.pack-view .pack-points li{font-size:16px}}
 @media (prefers-reduced-motion:no-preference){.tile:hover .poster img{transform:scale(1.04)}}
 
 /* ---------- Customer feedback ---------- */

@@ -43,7 +43,7 @@ Everything you need to update the site yourself and put it online. You only ever
   },
 ```
 
-**Categories you can use:** `social`, `flyers`, `banners`, `education`, `business`. The typesetting filter comes from its own file (see section 3).
+**Categories you can use:** `social`, `flyers`, `banners`, `covers`, `cards`, `hospitality`, `education`, `business`. The typesetting filter comes from its own file (see section 3).
 
 **Useful switches:**
 - `featured: true` also shows the design on the homepage. Keep about 8 featured.

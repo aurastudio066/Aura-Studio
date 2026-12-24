@@ -25,6 +25,19 @@
 
 window.PORTFOLIO = [
   {
+    id: "lumora-hotel-menu",
+    title: "Lumora Fresh Wave hotel menu",
+    categories: ["hospitality", "business"],
+    size: "A4 menu, multi-page",
+    image: "images/portfolio/full/lumora-hotel-menu.webp",
+    thumb: "images/portfolio/thumb/lumora-hotel-menu.webp",
+    gallery: ["images/portfolio/full/lumora-hotel-menu-2.webp", "images/portfolio/full/lumora-hotel-menu-3.webp", "images/portfolio/full/lumora-hotel-menu-4.webp", "images/portfolio/full/lumora-hotel-menu-5.webp"],
+    description: "Multi-page menu for a hotel in Hiriketiya, with food photography, clear sections and easy-to-read prices.",
+    year: "",
+    featured: true,
+    visible: true
+  },
+  {
     id: "al-chemistry-2028-launch",
     title: "A/L Chemistry 2028 class launch",
     categories: ["social", "education"],
@@ -37,13 +50,26 @@ window.PORTFOLIO = [
     visible: true
   },
   {
-    id: "new-year-2026-accounting",
-    title: "New Year 2026 greeting",
-    categories: ["social", "business"],
-    size: "Social media post",
-    image: "images/portfolio/full/new-year-2026-accounting.webp",
-    thumb: "images/portfolio/thumb/new-year-2026-accounting.webp",
-    description: "Gold-on-black New Year post for an accounting teacher, built around a cut-out portrait and 3D year numerals.",
+    id: "cover-electromagnetic-induction",
+    title: "Electromagnetic Induction tute cover",
+    categories: ["covers", "education"],
+    size: "A4 cover page",
+    image: "images/portfolio/full/cover-electromagnetic-induction.webp",
+    thumb: "images/portfolio/thumb/cover-electromagnetic-induction.webp",
+    description: "Black-and-white cover for an A/L Physics tute, with a drawn magnet, coil and galvanometer and the key equations.",
+    year: "",
+    featured: true,
+    visible: true
+  },
+  {
+    id: "inkstich-business-card",
+    title: "InkStich business card",
+    categories: ["cards", "business"],
+    size: "Business card, front and back",
+    image: "images/portfolio/full/inkstich-business-card.webp",
+    thumb: "images/portfolio/thumb/inkstich-business-card.webp",
+    gallery: ["images/portfolio/full/inkstich-business-card-2.webp"],
+    description: "Two-sided card for a custom apparel brand in Canada, with a stitched-fabric edge and icons for each product.",
     year: "",
     featured: true,
     visible: true
@@ -51,11 +77,23 @@ window.PORTFOLIO = [
   {
     id: "restaurant-delivery-poster",
     title: "Restaurant delivery poster",
-    categories: ["banners", "business"],
+    categories: ["banners", "hospitality", "business"],
     size: "Poster, 2 × 3 ft",
     image: "images/portfolio/full/restaurant-delivery-poster.webp",
     thumb: "images/portfolio/thumb/restaurant-delivery-poster.webp",
     description: "Sinhala delivery promotion for a restaurant, with food photography, a WhatsApp order number and delivery hours.",
+    year: "",
+    featured: true,
+    visible: true
+  },
+  {
+    id: "lumora-guest-card",
+    title: "Lumora guest information card",
+    categories: ["hospitality", "business"],
+    size: "A4 guest card",
+    image: "images/portfolio/full/lumora-guest-card.webp",
+    thumb: "images/portfolio/thumb/lumora-guest-card.webp",
+    description: "Room information card for hotel guests, covering check-in, breakfast, Wi-Fi, services, guidelines and contacts on one page.",
     year: "",
     featured: true,
     visible: true
@@ -73,6 +111,177 @@ window.PORTFOLIO = [
     visible: true
   },
   {
+    id: "al-2029-back-cover",
+    title: "A/L 2029 Physics and Chemistry back cover",
+    categories: ["covers", "education"],
+    size: "A4 back cover",
+    image: "images/portfolio/full/al-2029-back-cover.webp",
+    thumb: "images/portfolio/thumb/al-2029-back-cover.webp",
+    description: "Bilingual tute back cover promoting two teachers, with portraits, qualifications, contact numbers and the class start date.",
+    year: "",
+    featured: true,
+    visible: true
+  },
+  {
+    id: "cover-gravitational-fields",
+    title: "Gravitational Fields seminar cover",
+    categories: ["covers", "education"],
+    size: "A4 cover page",
+    image: "images/portfolio/full/cover-gravitational-fields.webp",
+    thumb: "images/portfolio/thumb/cover-gravitational-fields.webp",
+    description: "Special seminar cover for A/L Physics, built around a planet, its field lines and an orbiting mass.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "asha-hair-studio-card",
+    title: "Asha Hair Care Studio business card",
+    categories: ["cards", "business"],
+    size: "Business card, front and back",
+    image: "images/portfolio/full/asha-hair-studio-card.webp",
+    thumb: "images/portfolio/thumb/asha-hair-studio-card.webp",
+    gallery: ["images/portfolio/full/asha-hair-studio-card-2.webp"],
+    description: "Two-sided salon card in brown and cream, with a script name, the service list and an Instagram QR code.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "cover-magnetic-field",
+    title: "Magnetic Field tute cover",
+    categories: ["covers", "education"],
+    size: "A4 cover page",
+    image: "images/portfolio/full/cover-magnetic-field.webp",
+    thumb: "images/portfolio/thumb/cover-magnetic-field.webp",
+    description: "A/L Physics tute cover showing the magnetic field around a straight current-carrying wire.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "lumora-wifi-sign",
+    title: "Lumora Wi-Fi sign",
+    categories: ["hospitality", "business"],
+    size: "A4 sign",
+    image: "images/portfolio/full/lumora-wifi-sign.webp",
+    thumb: "images/portfolio/thumb/lumora-wifi-sign.webp",
+    description: "Scan-to-connect Wi-Fi sign for hotel guests. The password is hidden in this sample.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "al-physics-2029-syllabus-cover",
+    title: "A/L Physics 2029 syllabus cover",
+    categories: ["covers", "education"],
+    size: "A4 cover, front and back",
+    image: "images/portfolio/full/al-physics-2029-syllabus-cover.webp",
+    thumb: "images/portfolio/thumb/al-physics-2029-syllabus-cover.webp",
+    gallery: ["images/portfolio/full/al-physics-2029-syllabus-cover-2.webp"],
+    description: "Front and back covers for a syllabus and mathematics tute, with the teacher's profile and class features in Sinhala on the back.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "inkstich-visiting-card",
+    title: "InkStich visiting card",
+    categories: ["cards", "business"],
+    size: "Business card, front and back",
+    image: "images/portfolio/full/inkstich-visiting-card.webp",
+    thumb: "images/portfolio/thumb/inkstich-visiting-card.webp",
+    gallery: ["images/portfolio/full/inkstich-visiting-card-2.webp"],
+    description: "A lighter card design for the same apparel brand, with a flowing ribbon in the brand colours across both sides.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "cover-circular-motion",
+    title: "Circular Motion tute cover",
+    categories: ["covers", "education"],
+    size: "A4 cover page",
+    image: "images/portfolio/full/cover-circular-motion.webp",
+    thumb: "images/portfolio/thumb/cover-circular-motion.webp",
+    description: "A/L Physics tute cover with a conical pendulum and a circular motion diagram.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "lumora-review-sign",
+    title: "Lumora guest review sign",
+    categories: ["hospitality", "business"],
+    size: "A4 sign",
+    image: "images/portfolio/full/lumora-review-sign.webp",
+    thumb: "images/portfolio/thumb/lumora-review-sign.webp",
+    description: "Rate-us sign with a decorative border and QR codes for Booking.com and Google reviews.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "cover-thermodynamics",
+    title: "Thermodynamics tute cover",
+    categories: ["covers", "education"],
+    size: "A4 cover page",
+    image: "images/portfolio/full/cover-thermodynamics.webp",
+    thumb: "images/portfolio/thumb/cover-thermodynamics.webp",
+    description: "A/L Physics tute cover with a gas piston, a P-V cycle graph and a thermometer.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "cover-hydrostatics",
+    title: "Hydrostatics tute cover",
+    categories: ["covers", "education"],
+    size: "A4 cover page",
+    image: "images/portfolio/full/cover-hydrostatics.webp",
+    thumb: "images/portfolio/thumb/cover-hydrostatics.webp",
+    description: "A/L Physics tute cover with a floating block, a pressure graph and a U-tube.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "cover-rotational-motion",
+    title: "Rotational Motion tute cover",
+    categories: ["covers", "education"],
+    size: "A4 cover page",
+    image: "images/portfolio/full/cover-rotational-motion.webp",
+    thumb: "images/portfolio/thumb/cover-rotational-motion.webp",
+    description: "A/L Physics tute cover with a flywheel, an angular velocity graph and a rolling wheel.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "cover-linear-momentum-sinhala",
+    title: "Linear Momentum tute cover (Sinhala)",
+    categories: ["covers", "education"],
+    size: "A4 cover page",
+    image: "images/portfolio/full/cover-linear-momentum-sinhala.webp",
+    thumb: "images/portfolio/thumb/cover-linear-momentum-sinhala.webp",
+    description: "Sinhala-titled A/L Physics tute cover with a Newton's cradle and a momentum graph.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "new-year-2026-accounting",
+    title: "New Year 2026 greeting",
+    categories: ["social", "business"],
+    size: "Social media post",
+    image: "images/portfolio/full/new-year-2026-accounting.webp",
+    thumb: "images/portfolio/thumb/new-year-2026-accounting.webp",
+    description: "Gold-on-black New Year post for an accounting teacher, built around a cut-out portrait and 3D year numerals.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
     id: "al-physics-class-schedule",
     title: "A/L Physics class schedule",
     categories: ["flyers", "education"],
@@ -81,7 +290,7 @@ window.PORTFOLIO = [
     thumb: "images/portfolio/thumb/al-physics-class-schedule.webp",
     description: "Black-and-white A4 schedule covering theory, revision and paper classes, with the lesson topics for each session.",
     year: "",
-    featured: true,
+    featured: false,
     visible: true
   },
   {
@@ -93,7 +302,7 @@ window.PORTFOLIO = [
     thumb: "images/portfolio/thumb/al-economics-online-revision.webp",
     description: "Online revision campaign listing theory, lesson papers, revision, short notes and Zoom details, with a Sinhala schedule.",
     year: "",
-    featured: true,
+    featured: false,
     visible: true
   },
   {
@@ -105,7 +314,7 @@ window.PORTFOLIO = [
     thumb: "images/portfolio/thumb/ol-commerce-banner.webp",
     description: "Wide banner for Grade 10 and 11 Commerce classes offered in Sinhala and English medium.",
     year: "",
-    featured: true,
+    featured: false,
     visible: true
   },
   {
@@ -117,7 +326,7 @@ window.PORTFOLIO = [
     thumb: "images/portfolio/thumb/al-physics-revision-2027.webp",
     description: "English-medium revision announcement starting with electric fields and vectors, with the date, time and venue.",
     year: "",
-    featured: true,
+    featured: false,
     visible: true
   },
   {
@@ -135,7 +344,7 @@ window.PORTFOLIO = [
   {
     id: "restaurant-food-menu",
     title: "Restaurant food menu",
-    categories: ["banners", "business"],
+    categories: ["banners", "hospitality", "business"],
     size: "Menu board, 707 × 500 mm",
     image: "images/portfolio/full/restaurant-food-menu.webp",
     thumb: "images/portfolio/thumb/restaurant-food-menu.webp",
@@ -372,6 +581,9 @@ window.PORTFOLIO_FILTERS = [
   { id: "social", label: "Social media" },
   { id: "flyers", label: "Flyers & handbills" },
   { id: "banners", label: "Banners & large format" },
+  { id: "covers", label: "Cover pages" },
+  { id: "cards", label: "Business cards" },
+  { id: "hospitality", label: "Restaurants & hotels" },
   { id: "education", label: "Education" },
   { id: "business", label: "Business & events" },
   { id: "typesetting", label: "Typesetting" }

@@ -10,10 +10,11 @@ Everything you need to update the site yourself and put it online. You only ever
 
 | Folder / file | What it is |
 |---|---|
-| `index.html` | Main page: first screen and the six glass boxes |
+| `index.html` | Main page: first screen and the seven glass boxes |
 | `about.html` | About, why choose us, our process |
 | `services.html` | Services, design categories, recent work |
-| `papers.html` | Papers and tutes with prices, typesetting |
+| `papers.html` | Tute packs with prices |
+| `typing.html` | Typing service and typing samples |
 | `social.html` | Social media, reels, build your own package |
 | `contact.html` | Contact details and message form |
 | `portfolio.html` | Full portfolio with filters and lightbox |
@@ -96,7 +97,7 @@ Open `data/study-packs-data.js`. Type prices as plain numbers, like `now: 10500`
   },
 ```
 
-Sinhala samples show under the **Sinhala** switch on the Papers & tutes page, and English samples under **English**.
+Sinhala samples show under the **Sinhala** switch on the Typing service page, and English samples under **English**.
 
 ---
 
@@ -167,7 +168,7 @@ The glass cards, the glowing background and the light purple buttons are in `css
 | Text | Where |
 |---|---|
 | Hero headline and buttons | `index.html`, section `2. HERO` |
-| Six glass boxes on the main page | `index.html`, section `3. PAGES` |
+| Seven glass boxes on the main page | `index.html`, section `3. PAGES` |
 | About paragraph and focus list | `about.html`, section `3. ABOUT` |
 | Why choose us, process steps | `about.html`, sections `WHY CHOOSE` and `OUR PROCESS` |
 | Call to action | `index.html`, section `11` |
@@ -176,7 +177,7 @@ The glass cards, the glowing background and the light purple buttons are in `css
 | Portfolio titles and descriptions | `data/portfolio-data.js` |
 | Page title in Google and link previews | `<title>` and `description` at the top of each `.html` page |
 
-The menu and the footer are repeated on every page. If you change a menu word, change it on all 7 pages.
+The menu and the footer are repeated on every page. If you change a menu word, change it on all 8 pages.
 
 Each section starts with a comment like `<!-- 3. ABOUT -->`, so use your editor's search to find it. Change only the words between the tags.
 

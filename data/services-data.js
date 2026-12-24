@@ -38,6 +38,6 @@ window.DESIGN_CATEGORIES = [
   { filter: "cards", title: "Business cards", cover: "images/portfolio/thumb/inkstich-business-card.webp" },
   { filter: "hospitality", title: "Restaurants & hotels", cover: "images/portfolio/thumb/lumora-hotel-menu.webp" },
   { filter: "education", title: "Educational design", cover: "images/portfolio/thumb/institute-new-classes-2026.webp" },
-  { filter: "typesetting", title: "Typesetting", cover: "images/typesetting/thumb/sm-phy-centre-of-gravity-tute-p03.webp" },
+  { filter: "typesetting", title: "Typesetting", cover: "images/typesetting/thumb/sm-cmaths-trigonometry-tutes-p01.webp" },
   { filter: "business", title: "Business promotion", cover: "images/portfolio/thumb/restaurant-food-menu.webp" }
 ];

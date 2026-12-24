@@ -4,26 +4,33 @@
    Brand colours come from the Aura Studio logo kit.
    ========================================================= */
 :root{
-  /* Brand */
-  --ink:#11143A;          /* Aura Ink: text, emblem, dark sections */
-  --ink-tone:#1A1E52;     /* One step lighter: emblem shape on Ink */
-  --uv:#6C4BFF;           /* Ultraviolet: the one accent per screen */
-  --uv-press:#5A39F0;
-  --mist:#EEF0F6;         /* Mist: backgrounds and space */
+  /* Brand: "Vivid Nightfall" palette
+     10002B  240046  3C096C  5A189A  7B2CBF  9D4EDD  C77DFF  E0AAFF */
+  --night:#10002B;        /* Darkest: footer, full-screen viewer, text */
+  --ink:#240046;          /* Dark sections */
+  --ink-tone:#3C096C;     /* One step lighter: emblem shape and cards on dark sections */
+  --deep:#5A189A;         /* Solid buttons and selected filters on light pages */
+  --uv:#9D4EDD;           /* Main buttons */
+  --uv-press:#7B2CBF;
+  --orchid:#C77DFF;       /* Accent marks on dark sections */
+  --lilac:#E0AAFF;
+  --mist:#F6EEFF;         /* A light tint of the palette: backgrounds */
   --white:#FFFFFF;
   --wa:#25D366;           /* WhatsApp green: floating button only */
 
   /* On dark (Ink) sections */
-  --on-ink:#EEF0F6;
-  --on-ink-2:#B7BBDA;
+  --on-ink:#F8F0FF;
+  --on-ink-2:#DEC4F5;
 
   /* Page roles (these flip in dark mode) */
   --page:#FFFFFF;
-  --panel:#EEF0F6;
+  --panel:#F6EEFF;
   --card:#FFFFFF;
-  --text:#11143A;
-  --text-2:#4A4E72;
-  --rule:#D8DBE8;
+  --text:#10002B;
+  --text-2:#574270;
+  --rule:#E3D2F3;
+  --solid:#5A189A; --on-solid:#FFFFFF;   /* solid buttons, selected filters */
+  --mark:#9D4EDD;                       /* slash beside headings */
 
   /* Type */
   --f-display:"Jost","Noto Sans Sinhala",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -40,9 +47,9 @@
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--page:#0B0D26;--panel:#1F2356;--card:#14173D;--text:#EEF0F6;--text-2:#B4B8D6;--rule:#2C3063}
+  :root:not([data-theme="light"]){--page:#10002B;--panel:#240046;--card:#1A0038;--text:#F8F0FF;--text-2:#D3B9EA;--rule:#4B1D78;--solid:#E0AAFF;--on-solid:#10002B;--mark:#C77DFF}
 }
-:root[data-theme="dark"]{--page:#0B0D26;--panel:#1F2356;--card:#14173D;--text:#EEF0F6;--text-2:#B4B8D6;--rule:#2C3063}
+:root[data-theme="dark"]{--page:#10002B;--panel:#240046;--card:#1A0038;--text:#F8F0FF;--text-2:#D3B9EA;--rule:#4B1D78;--solid:#E0AAFF;--on-solid:#10002B;--mark:#C77DFF}
 
 html{background:var(--page);scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 *,*::before,*::after{box-sizing:inherit}
@@ -53,7 +60,7 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--uv);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.channel{display:inline-block;width:5px;height:1.1em;background:currentColor;transform:skewX(-21deg);flex:none}
+.channel{display:inline-block;width:5px;height:1.1em;background:var(--mark);transform:skewX(-21deg);flex:none}
 
 /* Logo variants: ink on light pages, reversed in dark mode */
 .logo-dark{display:none}
@@ -68,9 +75,9 @@ button{font:inherit;color:inherit}
 .btn-primary:hover{background:var(--uv-press)}
 .btn-line{border-color:var(--text);color:var(--text)}
 .btn-line:hover{background:var(--text);color:var(--page)}
-.btn-solid{background:var(--text);color:var(--page)}
+.btn-solid{background:var(--solid);color:var(--on-solid)}
 .btn-solid:hover{opacity:.9}
 
 /* Floating WhatsApp */
-.wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(4,5,22,.28)}
+.wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(16,0,43,.3)}
 .wa-fab svg{width:28px;height:28px}

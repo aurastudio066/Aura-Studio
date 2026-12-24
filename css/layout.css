@@ -8,7 +8,7 @@
 :lang(si),.si{line-height:1.75}
 
 /* Shared bits */
-.btn-ink-line{border-color:rgba(238,240,246,.4);color:var(--on-ink)}
+.btn-ink-line{border-color:rgba(243,232,255,.4);color:var(--on-ink)}
 .btn-ink-line:hover{border-color:var(--on-ink)}
 .btn-mist{background:var(--on-ink);color:var(--ink)}
 .btn-mist:hover{background:#fff}
@@ -62,7 +62,7 @@
 
 .menu{position:fixed;inset:0;z-index:50;background:var(--ink);color:var(--on-ink);padding-top:calc(88px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto}
 .menu[hidden]{display:none}
-.menu .wrap>a{display:block;padding:14px 0;border-bottom:1px solid rgba(238,240,246,.12);font-family:var(--f-display);font-size:28px;font-weight:500;text-decoration:none}
+.menu .wrap>a{display:block;padding:14px 0;border-bottom:1px solid rgba(243,232,255,.12);font-family:var(--f-display);font-size:28px;font-weight:500;text-decoration:none}
 .menu-actions{display:flex;flex-direction:column;gap:10px;margin-top:28px}
 @media (prefers-reduced-motion:no-preference){.menu:not([hidden]){animation:menuIn .25s ease both}}
 @keyframes menuIn{from{opacity:0}to{opacity:1}}
@@ -70,7 +70,7 @@
 
 /* ---------- 13. Footer ---------- */
 .footer{background:var(--ink);color:var(--on-ink);padding:64px 0 calc(40px + env(safe-area-inset-bottom,0px))}
-.f-top{display:grid;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(238,240,246,.14)}
+.f-top{display:grid;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(243,232,255,.14)}
 .f-brand img{width:108px;height:auto}
 .f-brand p{margin:14px 0 0;color:var(--on-ink-2)}
 .f-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
@@ -106,3 +106,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
 
 /* Focus rings stay visible on dark sections */
 .nav:not(.scrolled):not(.nav-solid) :focus-visible,.hero :focus-visible,.sec-ink :focus-visible,.cta :focus-visible,.footer :focus-visible,.menu :focus-visible,.lb :focus-visible{outline-color:var(--on-ink)}
+
+/* Slash marks use the lighter accent on dark sections; the footer is the darkest tone */
+.hero .channel,.sec-ink .channel,.cta .channel{background:var(--orchid)}
+.footer{background:var(--night)}

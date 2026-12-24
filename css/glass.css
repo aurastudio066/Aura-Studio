@@ -164,7 +164,7 @@ html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
 .t-wa .i-wa{width:78px;height:78px;border-radius:24px;place-items:center;justify-content:center;align-items:center;background:var(--glass-hi);border:1px solid var(--edge-hi);box-shadow:0 0 28px rgba(199,125,255,.35)}
 .t-wa .i-wa svg{width:40px;height:40px}
 @media (min-width:700px){.tiles{gap:20px}.tile{padding:16px 16px 24px}.tile-pic{height:210px}.t-mark svg{width:140px;height:140px}.t-wa .i-wa{width:104px;height:104px;border-radius:30px}.t-wa .i-wa svg{width:54px;height:54px}}
-@media (min-width:980px){.tiles{grid-template-columns:repeat(12,minmax(0,1fr))}.tiles li{grid-column:span 3}.tiles li:nth-child(n+5){grid-column:span 4}.tile-pic{height:180px}.tiles li:nth-child(n+5) .fan img{width:36%;left:32%}}
+@media (min-width:980px){.tiles{grid-template-columns:repeat(12,minmax(0,1fr))}.tiles li{grid-column:span 3}.tile-pic{height:180px}}
 @media (max-width:979px){.tiles li:last-child:nth-child(odd){grid-column:1/-1}}
 @media (prefers-reduced-motion:no-preference){.tile:hover .fan img:nth-child(1){transform:translateX(-64%) translateY(6%) rotate(-10deg)}.tile:hover .fan img:nth-child(3){transform:translateX(64%) translateY(6%) rotate(10deg)}.tile:hover .fan img:nth-child(2){transform:translateY(-3%)}}
 
@@ -182,9 +182,9 @@ html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
 .pager small{display:block;margin-bottom:3px;font:500 14px/1.3 var(--f-body);color:var(--text-2)}
 .pager svg{width:22px;height:22px;flex:none}
 @media (min-width:980px){.page-top{padding-top:136px}.pager{gap:20px;padding-bottom:96px}.pager a{padding:20px 28px}}
-@media (min-width:980px){.nav-links{gap:20px;font-size:14.5px;white-space:nowrap}}
-@media (min-width:980px) and (max-width:1299px){.nav-cta{display:none}.nav-row{padding-right:26px}.nav-links{gap:18px;font-size:14px}}
-@media (min-width:980px) and (max-width:1099px){.nav-links{gap:13px}.nav-row{gap:12px}}
+@media (min-width:980px){.nav-links{gap:17px;font-size:14px;white-space:nowrap}.nav-row{gap:14px}.nav-cta{white-space:nowrap;padding:14px 17px;font-size:13.5px}}
+@media (min-width:980px) and (max-width:1299px){.nav-cta{display:none}.nav-row{padding-right:26px}}
+@media (min-width:980px) and (max-width:1099px){.nav-links{gap:12px}.nav-row{gap:12px}}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 
 /* ---------- Tute packs: subjects first, then one subject's details ---------- */
@@ -202,6 +202,35 @@ html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
 @media (max-width:979px){.subjects li:last-child:nth-child(odd) .poster{aspect-ratio:8/3}}
 @media (min-width:980px){.tiles.subjects li,.tiles.subjects li:nth-child(n+5){grid-column:span 4}.pack-view{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}.pack-view .pack{padding:36px}.pack-view .pack-points li{font-size:16px}}
 @media (prefers-reduced-motion:no-preference){.tile:hover .poster img{transform:scale(1.04)}}
+
+/* ---------- Customer feedback ---------- */
+.fb{display:grid;gap:44px}
+.fb-part{min-width:0}
+#fb-text{min-height:230px}
+.fb-left{margin:0;font-size:14px;color:var(--text-2);text-align:right}
+.fb-stage{position:relative;overflow:hidden;min-height:260px;border-radius:26px;background:radial-gradient(90% 80% at 50% 110%,rgba(157,78,221,.6),transparent 75%),var(--glass);border:1px solid var(--edge);box-shadow:var(--lift)}
+.fb-stage.empty{display:grid;place-items:center;padding:28px;text-align:center}
+.fb-stage.empty p{margin:0;max-width:18em;font-family:var(--f-display);font-size:21px;line-height:1.35}
+.fb-item{position:absolute;left:20px;right:20px;top:50%;margin:0;padding:26px 24px;border-radius:22px;background:var(--glass-hi);border:1px solid var(--edge-hi);box-shadow:0 0 34px rgba(199,125,255,.3),0 20px 40px rgba(8,0,22,.4);transform:translateY(60vh);opacity:0;visibility:hidden}
+.fb-item.up{transform:translateY(-50%);opacity:1;visibility:visible}
+.fb-item blockquote{margin:0 0 16px;font-family:var(--f-display);font-size:clamp(1.15rem,1.05rem + .5vw,1.4rem);line-height:1.42;overflow-wrap:anywhere}
+.fb-item figcaption{font-weight:700;color:var(--lilac);overflow-wrap:anywhere}
+.fb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.fb-bar[hidden]{display:none}
+.fb-bar span{margin-left:6px;font-size:15px;color:var(--text-2)}
+.fb-bar button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:78px;height:48px;padding:0 17px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:border-color .2s,background-color .2s}
+.fb-bar button:hover{border-color:#fff;background:rgba(255,255,255,.16)}
+.fb-bar button svg{width:18px;height:18px}
+@media (max-width:699px){.page-feedback .wa-fab{display:none}.fb-bar{gap:8px}.fb-bar button{padding:0 14px;min-width:70px}.fb-bar span{margin-left:auto}}
+@media (min-width:980px){.fb{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;align-items:start}.fb-stage{min-height:440px}.fb-item{left:32px;right:32px;padding:32px 30px}}
+@media (prefers-reduced-motion:no-preference){.fb-item{transition:transform .9s cubic-bezier(.25,.8,.25,1),opacity .6s ease,visibility 0s .9s}.fb-item.up{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s ease,visibility 0s}}
+.tile-pic.t-fb{align-content:center;justify-items:stretch;gap:12px;grid-template-columns:78%;justify-content:center}
+.fb-mini{display:grid;gap:7px;padding:13px 14px;border-radius:14px;background:var(--glass-hi);border:1px solid var(--edge-hi);box-shadow:0 0 20px rgba(199,125,255,.25)}
+.fb-mini:last-child{opacity:.55}
+.fb-mini i,.tile .fb-mini b{display:block;height:6px;margin:0;border-radius:6px;background:rgba(255,255,255,.75)}
+.fb-mini i:nth-child(2){width:72%}
+.tile .fb-mini b{width:38%;background:var(--orchid)}
+@media (max-width:699px){.tile-pic.t-fb{gap:8px}.fb-mini{padding:10px 12px;gap:6px}}
 
 /* ---------- Fallbacks ---------- */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){

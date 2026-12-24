@@ -43,7 +43,7 @@ Everything you need to update the site yourself and put it online. You only ever
   },
 ```
 
-**Categories you can use:** `social`, `flyers`, `banners`, `covers`, `cards`, `hospitality`, `education`, `business`. The typesetting filter comes from its own file (see section 3).
+**Categories you can use:** `social`, `video`, `flyers`, `banners`, `covers`, `cards`, `hospitality`, `education`, `business`. The typesetting filter comes from its own file (see section 3).
 
 **Useful switches:**
 - `featured: true` also shows the design on the homepage. Keep about 8 featured.
@@ -52,6 +52,19 @@ Everything you need to update the site yourself and put it online. You only ever
 - If you leave out `thumb`, the full image is used.
 
 **Share one design with a client:** open it on the website and tap **Share this design**. The link opens that exact design.
+
+---
+
+### Add a video or reel
+
+1. Save the video as **MP4**, 720 × 1280, and under about **4 MB** so it plays quickly on phones.
+2. Put it in the `videos/` folder, and put a cover picture in `images/portfolio/full/`.
+3. Add a block like the one above, plus one extra line: `video: "videos/my-reel.mp4",`. Use the category `video`.
+4. To show it on the homepage, add its `id` to `HOME_REELS` at the bottom of `data/study-packs-data.js`.
+
+### Change papers and tutes prices
+
+Open `data/study-packs-data.js`. Type prices as plain numbers, like `now: 10500`. The "Save Rs." amount is worked out for you.
 
 ---
 

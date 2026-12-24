@@ -49,7 +49,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Manrope:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/home.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -67,6 +67,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#work">Portfolio</a></li>
+        <li><a href="#papers">Papers &amp; tutes</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -83,6 +84,7 @@
     <a href="#about">About</a>
     <a href="#services">Services</a>
     <a href="#work">Portfolio</a>
+    <a href="#papers">Papers &amp; tutes</a>
     <a href="#contact">Contact</a>
     <div class="menu-actions">
       <a class="btn btn-primary" href="#contact">Let's work together</a>
@@ -188,6 +190,15 @@
   </div>
 </section>
 
+<!-- PAPERS & TUTES FOR TEACHERS: prices come from data/study-packs-data.js -->
+<section class="sec" id="papers" aria-labelledby="papers-title">
+  <div class="wrap">
+    <h2 class="sh" id="papers-title"><span class="channel" aria-hidden="true"></span>Papers &amp; tutes for teachers</h2>
+    <p class="lede">Ready-made question papers and tutes as Microsoft Word files you can edit and print. Ask us for a sample before you buy.</p>
+    <div class="packs" id="packs"></div>
+  </div>
+</section>
+
 <!-- 10 → 8. SOCIAL MEDIA MANAGEMENT & PACKAGES -->
 <section class="sec sec-ink" id="social" aria-labelledby="social-title">
   <div class="wrap">
@@ -199,7 +210,12 @@
     <ul class="soc-list">
       <li>Social media post design</li><li>Facebook page management</li><li>Instagram content</li><li>TikTok content</li><li>Promotional designs</li><li>Campaign creatives</li><li>Short promotional videos</li>
     </ul>
-    <h3 class="pk-title">Packages</h3>
+    <div id="reels-block">
+      <h3 class="pk-title">Reels we've made</h3>
+      <div class="reels" id="reels"></div>
+      <a class="btn btn-ink-line reels-all" href="portfolio.html#video">See all videos</a>
+    </div>
+    <h3 class="pk-title pk-packages">Social media packages</h3>
     <div class="packages" id="packages"></div>
     <div class="soc-cta">
       <p>Need someone to handle your creative content?</p>
@@ -289,7 +305,7 @@
         <p>Creative Design &amp; Digital Solutions</p>
       </div>
       <div class="f-cols">
-        <div><h3>Quick links</h3><ul><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></div>
+        <div><h3>Quick links</h3><ul><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="#papers">Papers &amp; tutes</a></li><li><a href="#contact">Contact</a></li></ul></div>
         <div><h3>Services</h3><ul><li><a href="#services">Graphic Design</a></li><li><a href="#typesetting">Typesetting</a></li><li><a href="#social">Social Media</a></li><li><a href="#services">Branding</a></li><li><a href="#social">Digital Content</a></li></ul></div>
         <div><h3>Contact</h3><ul><li><a class="js-tel" href="#"><span class="js-phone"></span></a></li><li><a class="js-wa" data-msg="Hi Aura Studio, I'd like to talk about a design." href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a class="js-fb" href="#" target="_blank" rel="noopener">Facebook</a></li><li><a class="js-tt" href="#" target="_blank" rel="noopener">TikTok</a></li><li><a class="js-ig" href="#" target="_blank" rel="noopener">Instagram</a></li></ul></div>
       </div>
@@ -304,12 +320,13 @@
 <a class="wa-fab js-wa" id="wa-fab" data-msg="Hi Aura Studio, I'd like to talk about a design." href="#" target="_blank" rel="noopener" aria-label="Chat with Aura Studio on WhatsApp"><span class="i-wa"></span></a>
 
 <script src="data/site-config.js"></script>
-<script src="data/services-data.js"></script>
+<script src="data/services-data.js?v=3"></script>
 <script src="data/packages-data.js"></script>
-<script src="data/portfolio-data.js"></script>
+<script src="data/study-packs-data.js"></script>
+<script src="data/portfolio-data.js?v=3"></script>
 <script src="data/typesetting-data.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/common.js"></script>
-<script src="js/home.js"></script>
+<script src="js/home.js?v=3"></script>
 </body>
 </html>

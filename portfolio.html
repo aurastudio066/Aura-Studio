@@ -33,7 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Manrope:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/portfolio.css">
+<link rel="stylesheet" href="css/portfolio.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,6 +51,7 @@
         <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#services">Services</a></li>
         <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+        <li><a href="index.html#papers">Papers &amp; tutes</a></li>
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
     </nav>
@@ -67,6 +68,7 @@
     <a href="index.html#about">About</a>
     <a href="index.html#services">Services</a>
     <a href="portfolio.html">Portfolio</a>
+    <a href="index.html#papers">Papers &amp; tutes</a>
     <a href="index.html#contact">Contact</a>
     <div class="menu-actions">
       <a class="btn btn-primary" href="index.html#contact">Let's work together</a>
@@ -79,7 +81,7 @@
 <main id="main">
   <section class="intro wrap">
     <h1><span class="channel" aria-hidden="true"></span>Our work</h1>
-    <p>Real designs made by Aura Studio for tuition teachers, institutes, local businesses and events. Tap any design to see it full size.</p>
+    <p>Real designs made by Aura Studio for tuition teachers, institutes, local businesses and events. Tap any design to see it full size, or any video to play it.</p>
   </section>
 
   <div class="filterbar">
@@ -102,7 +104,7 @@
         <p>Creative Design &amp; Digital Solutions</p>
       </div>
       <div class="f-cols">
-        <div><h3>Quick links</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#services">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+        <div><h3>Quick links</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#services">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="index.html#papers">Papers &amp; tutes</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
         <div><h3>Services</h3><ul><li><a href="index.html#services">Graphic Design</a></li><li><a href="index.html#typesetting">Typesetting</a></li><li><a href="index.html#social">Social Media</a></li><li><a href="index.html#services">Branding</a></li><li><a href="index.html#social">Digital Content</a></li></ul></div>
         <div><h3>Contact</h3><ul><li><a class="js-tel" href="#"><span class="js-phone"></span></a></li><li><a class="js-wa" data-msg="Hi Aura Studio, I'd like to talk about a design." href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a class="js-fb" href="#" target="_blank" rel="noopener">Facebook</a></li><li><a class="js-tt" href="#" target="_blank" rel="noopener">TikTok</a></li><li><a class="js-ig" href="#" target="_blank" rel="noopener">Instagram</a></li></ul></div>
       </div>
@@ -123,6 +125,7 @@
     <div class="lb-stage">
       <button class="lb-nav prev" type="button" aria-label="Previous design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
       <img id="lb-img" alt="">
+      <video id="lb-video" controls playsinline preload="none" hidden></video>
       <button class="lb-nav next" type="button" aria-label="Next design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
     <div class="lb-info">
@@ -133,7 +136,7 @@
       <ul class="lb-tags" id="lb-tags"></ul>
       <p class="lb-note" id="lb-note"></p>
       <div class="lb-actions">
-        <a class="btn btn-primary" id="lb-wa" href="#" target="_blank" rel="noopener"><span class="i-wa"></span>Ask for something similar</a>
+        <a class="btn btn-primary" id="lb-wa" href="#" target="_blank" rel="noopener"><span class="i-wa"></span><span id="lb-wa-text">Ask for something similar</span></a>
         <a class="btn btn-ink-line" id="lb-share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this design</a>
       </div>
     </div>
@@ -143,10 +146,10 @@
 <a class="wa-fab js-wa" id="wa-fab" data-msg="Hi Aura Studio, I'd like to talk about a design." href="#" target="_blank" rel="noopener" aria-label="Chat with Aura Studio on WhatsApp"><span class="i-wa"></span></a>
 
 <script src="data/site-config.js"></script>
-<script src="data/portfolio-data.js"></script>
+<script src="data/portfolio-data.js?v=3"></script>
 <script src="data/typesetting-data.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/common.js"></script>
-<script src="js/portfolio.js"></script>
+<script src="js/portfolio.js?v=3"></script>
 </body>
 </html>

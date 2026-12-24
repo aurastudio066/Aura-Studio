@@ -145,12 +145,12 @@ TikTok and Instagram stay hidden until you add a link. Once you do, they appear 
 Open `css/tokens.css`. All colours are at the top:
 
 ```css
-  --ink:#11143A;     /* Aura Ink: text, dark sections */
-  --uv:#6C4BFF;      /* Ultraviolet: the main button */
-  --mist:#EEF0F6;    /* Mist: light backgrounds */
+  --ink:#240046;     /* dark sections */
+  --uv:#9D4EDD;      /* main buttons */
+  --mist:#F6EEFF;    /* light backgrounds */
 ```
 
-Change a value and it changes everywhere. Your brand guide's rule is to use Ultraviolet **once per screen**, on the main button.
+Change a value and it changes everywhere. The full palette is listed at the top of the file.
 
 ---
 

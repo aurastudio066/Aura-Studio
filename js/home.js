@@ -128,8 +128,8 @@
       }).join("") + "</div>" +
       '<p class="ts-sum">' + docs.length + " " + medium + "-medium sample" + (docs.length === 1 ? "" : "s") + ": " + listJoin(types.slice(0, 4).map(function (t) { return /s$/.test(t) ? t : t + "s"; })) + ".</p>" +
       '<ul class="tags">' + feats.slice(0, 6).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
-      '<div class="ts-actions"><a class="btn btn-line" href="' + esc(PORTFOLIO_URL + "#typesetting") + '">See typesetting samples</a>' +
-      '<a class="btn btn-solid" href="' + esc(wa("Hi Aura Studio, I'd like " + medium + " typesetting done.")) + '" target="_blank" rel="noopener"><span class="i-wa"></span>Ask about typesetting</a></div>';
+      '<div class="ts-actions"><a class="btn btn-line" href="' + esc(PORTFOLIO_URL + "#typesetting") + '">See typing samples</a>' +
+      '<a class="btn btn-solid" href="' + esc(wa("Hi Aura Studio, I'd like " + medium + " typing done.")) + '" target="_blank" rel="noopener"><span class="i-wa"></span>Ask about typing</a></div>';
     paintIcons(panel);
   }
   tabs.forEach(function (t, i) {
@@ -141,6 +141,15 @@
     });
   });
   if (panel) renderTs("Sinhala");
+
+  /* ---------- Typing samples: 4 Sinhala and 4 English, after the 3 shown above ---------- */
+  if ($("#typing-samples")) {
+    var pick = function (m) { return DOCS.filter(function (d) { return d.medium === m; }).slice(3, 7); };
+    $("#typing-samples").innerHTML = pick("Sinhala").concat(pick("English")).map(function (d) {
+      return '<a class="wk" href="' + esc(PORTFOLIO_URL + "#p-" + d.id) + '"><span class="mat"><img src="' + esc(src((d.thumbs && d.thumbs[0]) || d.pages[0])) + '" alt="" loading="lazy" decoding="async"></span>' +
+        '<span class="t">' + esc(d.title) + '</span><span class="m">' + esc(d.medium) + "</span></a>";
+    }).join("");
+  }
 
   /* ---------- 8. Build your own package ---------- */
   var PB = window.PACKAGE_BUILDER;

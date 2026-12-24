@@ -2,7 +2,7 @@
 
 Everything you need to update the site yourself and put it online. You only ever edit plain text files. Any free code editor works, such as **VS Code**, or **Notepad** on Windows.
 
-> **Golden rule:** edit only the files in `data/`, plus `index.html` for headings and paragraphs. Leave `js/` alone.
+> **Golden rule:** edit only the files in `data/`, plus the `.html` pages for headings and paragraphs. Leave `js/` alone.
 
 ---
 
@@ -10,7 +10,12 @@ Everything you need to update the site yourself and put it online. You only ever
 
 | Folder / file | What it is |
 |---|---|
-| `index.html` | Homepage |
+| `index.html` | Main page: first screen and the six glass boxes |
+| `about.html` | About, why choose us, our process |
+| `services.html` | Services, design categories, recent work |
+| `papers.html` | Papers and tutes with prices, typesetting |
+| `social.html` | Social media, reels, build your own package |
+| `contact.html` | Contact details and message form |
 | `portfolio.html` | Full portfolio with filters and lightbox |
 | `data/` | **All the content you'll edit**: contact details, designs, services, packages |
 | `css/tokens.css` | Colours and fonts |
@@ -47,7 +52,7 @@ Everything you need to update the site yourself and put it online. You only ever
 **Categories you can use:** `social`, `video`, `flyers`, `banners`, `covers`, `cards`, `hospitality`, `education`, `business`. The typesetting filter comes from its own file (see section 3).
 
 **Useful switches:**
-- `featured: true` also shows the design on the homepage. Keep about 8 featured.
+- `featured: true` also shows the design on the Services page. Keep about 8 featured.
 - `visible: false` hides a design without deleting it.
 - `gallery: ["images/portfolio/full/my-design-2.jpg"]` adds extra images to the same project, such as another size or layout.
 - If you leave out `thumb`, the full image is used.
@@ -61,7 +66,7 @@ Everything you need to update the site yourself and put it online. You only ever
 1. Save the video as **MP4**, 720 × 1280, and under about **4 MB** so it plays quickly on phones.
 2. Put it in the `videos/` folder, and put a cover picture in `images/portfolio/full/`.
 3. Add a block like the one above, plus one extra line: `video: "videos/my-reel.mp4",`. Use the category `video`.
-4. To show it on the homepage, add its `id` to `HOME_REELS` at the bottom of `data/study-packs-data.js`.
+4. To show it on the Social media page, add its `id` to `HOME_REELS` at the bottom of `data/study-packs-data.js`.
 
 ### Change papers and tutes prices
 
@@ -91,7 +96,7 @@ Open `data/study-packs-data.js`. Type prices as plain numbers, like `now: 10500`
   },
 ```
 
-Sinhala samples show under the **Sinhala** switch on the homepage, and English samples under **English**.
+Sinhala samples show under the **Sinhala** switch on the Papers & tutes page, and English samples under **English**.
 
 ---
 
@@ -162,14 +167,18 @@ The glass cards, the glowing background and the light purple buttons are in `css
 | Text | Where |
 |---|---|
 | Hero headline and buttons | `index.html`, section `2. HERO` |
-| About paragraph and focus list | `index.html`, section `3. ABOUT` |
-| Why choose us, process steps | `index.html`, sections `WHY CHOOSE` and `OUR PROCESS` |
-| Call to action, contact titles | `index.html`, sections `11` and `12` |
+| Six glass boxes on the main page | `index.html`, section `3. PAGES` |
+| About paragraph and focus list | `about.html`, section `3. ABOUT` |
+| Why choose us, process steps | `about.html`, sections `WHY CHOOSE` and `OUR PROCESS` |
+| Call to action | `index.html`, section `11` |
+| Contact titles | `contact.html`, section `12` |
 | Service cards | `data/services-data.js` |
 | Portfolio titles and descriptions | `data/portfolio-data.js` |
-| Page title in Google and link previews | `<title>` and `description` at the top of `index.html` |
+| Page title in Google and link previews | `<title>` and `description` at the top of each `.html` page |
 
-Each section in `index.html` starts with a comment like `<!-- 3. ABOUT -->`, so use your editor's search to find it. Change only the words between the tags.
+The menu and the footer are repeated on every page. If you change a menu word, change it on all 7 pages.
+
+Each section starts with a comment like `<!-- 3. ABOUT -->`, so use your editor's search to find it. Change only the words between the tags.
 
 **Sinhala text:** always type Sinhala in **Unicode** (Iskoola Pota style), never FM fonts. FM text shows as broken letters on phones.
 
@@ -219,7 +228,7 @@ Buy a domain, such as a `.lk` from the LK Domain Registry or a `.com` from any r
 
 ## 12. After it's online: checklist
 
-- [ ] **Link previews.** In `index.html` and `portfolio.html`, change `og:url` and `og:image` to full addresses, for example
+- [ ] **Link previews.** In every `.html` page, change `og:url` and `og:image` to full addresses, for example
       `https://www.yourdomain.lk/images/og/aura-studio-og.jpg`. Upload again.
 - [ ] Paste your address into **Facebook's Sharing Debugger** (developers.facebook.com/tools/debug) and click **Scrape Again**, so Facebook shows the new preview.
 - [ ] On your phone, send a test message through the contact form.

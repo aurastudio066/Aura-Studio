@@ -1,0 +1,85 @@
+/* =========================================================
+   AURA STUDIO — PAPERS & TUTES FOR TEACHERS
+   The price cards on the homepage come from this file.
+
+   name     Card title
+   about    One line under the title
+   points   Short facts, one per line
+   prices   One row per item. "was" is the old price (optional)
+   bundle   The highlighted offer (optional). Delete it if there isn't one
+   order    The name used in the "Order on WhatsApp" message
+   poster   Portfolio id of the poster (optional)
+   video    Portfolio id of the video (optional)
+   Prices are plain numbers: 10500 shows as "Rs. 10,500".
+   ========================================================= */
+
+window.STUDY_PACKS = [
+  {
+    name: "O/L Science",
+    about: "Grade 11 model papers 01–15 and two target books.",
+    points: ["Sinhala and English medium", "1,178 questions in the target books", "Unicode Word files, or FM Abhaya for Sinhala"],
+    prices: [
+      { item: "One model paper", now: 500 },
+      { item: "Target MCQ 700", note: "700 MCQ, 20 SEQ, 25 essay", now: 1500 },
+      { item: "Target Paper Book", note: "300 MCQ, 60 SEQ, 73 essay", now: 1500 }
+    ],
+    bundle: { name: "Complete Science Pack", note: "All 15 papers and both books", was: 10500, now: 7500 },
+    order: "Science papers and books",
+    poster: "papers-science",
+    video: "reel-science-papers"
+  },
+  {
+    name: "Chemistry",
+    about: "Past papers from 2000 to 2026, and classified tutes.",
+    points: ["Each year is a separate Word file", "Unicode, fully editable"],
+    prices: [
+      { item: "Classified tutes", was: 14000, now: 10500 },
+      { item: "Past papers 2000–2026", was: 13000, now: 9750 }
+    ],
+    bundle: { name: "Complete Chemistry Bundle", note: "Classified tutes and past papers", was: 27000, now: 17550 },
+    order: "Chemistry papers and tutes",
+    poster: "papers-chemistry",
+    video: "reel-chemistry-papers"
+  },
+  {
+    name: "Physics",
+    about: "Past paper questions from 1980 to 2026, sorted lesson by lesson.",
+    points: ["Unicode Word files, ready to print for theory and revision classes", "Can be supplied with your name and title on them"],
+    prices: [
+      { item: "One book", now: 1000 }
+    ],
+    bundle: { name: "Complete Physics Collection", note: "All 11 books", was: 11000, now: 8250 },
+    order: "Physics past paper books",
+    poster: "papers-physics",
+    video: "reel-physics-papers"
+  },
+  {
+    name: "Science for Technology",
+    about: "25 model papers and 25 lesson-wise tutes.",
+    points: ["Answer key with every paper", "Checked against the NIE syllabus", "Unicode Word files, fully editable"],
+    prices: [
+      { item: "One model paper", now: 650 },
+      { item: "All 25 papers", was: 16250, now: 15000 },
+      { item: "One lesson tute", now: 650 },
+      { item: "All 25 tutes", was: 16250, now: 15000 }
+    ],
+    order: "Science for Technology papers and tutes",
+    poster: "papers-sft"
+  },
+  {
+    name: "Engineering Technology",
+    about: "25 model papers and 17 lesson-wise tutes.",
+    points: ["Answer key with every paper and tute", "Civil, electrical and electronic, and mechanical", "Checked against the NIE syllabus", "Unicode Word files, fully editable"],
+    prices: [
+      { item: "One model paper", now: 650 },
+      { item: "All 25 papers", was: 16250, now: 15000 },
+      { item: "One lesson tute", now: 650 },
+      { item: "All 17 tutes", was: 11050, now: 10200 }
+    ],
+    order: "Engineering Technology papers and tutes",
+    poster: "papers-et"
+  }
+];
+
+/* Videos shown in the "Reels we've made" row on the homepage (portfolio ids, up to 4) */
+window.HOME_REELS = ["reel-chemistry-2029-opening", "reel-aura-services", "reel-chemistry-2029-seminar", "reel-papers-prices"];

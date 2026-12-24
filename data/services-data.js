@@ -21,7 +21,7 @@ window.SERVICES = [
   { symbol: "Bc", title: "Business Card Design", text: "Two-sided business and visiting cards, ready to print.", examples: "cards" },
   { symbol: "Mn", title: "Menu & Hotel Print Design", text: "Menus, guest cards and signs for restaurants and hotels.", examples: "hospitality" },
   { symbol: "Th", title: "Thumbnail Design", text: "Video thumbnails that stand out in a feed." },
-  { symbol: "Vd", title: "Short Promotional Video Creation", text: "Short promotional videos for Facebook, TikTok and Instagram." },
+  { symbol: "Vd", title: "Short Promotional Video Creation", text: "Short promotional videos for Facebook, TikTok and Instagram.", examples: "video" },
   { symbol: "Re", title: "CV / Resume Design", text: "Clean, professional CVs and resumes." },
   { symbol: "Br", title: "Branding & Advertising", text: "Brand visuals and advertising creatives for local businesses.", examples: "business" },
   { symbol: "+", title: "Other Creative Digital Services", text: "Need something else? Tell us what you have in mind." }
@@ -31,6 +31,7 @@ window.SERVICES = [
    cover = any image from images/portfolio/ or images/typesetting/ */
 window.DESIGN_CATEGORIES = [
   { filter: "social", title: "Social media design", cover: "images/portfolio/thumb/al-physics-electric-fields.webp" },
+  { filter: "video", title: "Videos & reels", cover: "images/portfolio/thumb/reel-chemistry-2029-opening.webp" },
   { filter: "flyers", title: "Posters & flyers", cover: "images/portfolio/thumb/al-physics-paper-class-flyer.webp" },
   { filter: "banners", title: "Banners & large format", cover: "images/portfolio/thumb/ol-commerce-institute-poster.webp" },
   { filter: "covers", title: "Cover pages", cover: "images/portfolio/thumb/cover-gravitational-fields.webp" },

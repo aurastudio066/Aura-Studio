@@ -17,6 +17,9 @@
    image        The full-size image (required).
    thumb        Smaller image for the grid (optional; uses image if left out).
    gallery      Extra images for the same project, e.g. other sizes (optional).
+   video        A video file from the videos folder, e.g. "videos/my-reel.mp4" (optional).
+                The image is then used as the video's cover picture.
+   order        For papers and tutes you sell: the name used in the "Order on WhatsApp" message (optional).
    description  One or two sentences shown when the design is opened.
    year         e.g. "2026" (optional; hidden when empty).
    featured     true = also shown on the homepage (keep this to about 8).
@@ -47,6 +50,19 @@ window.PORTFOLIO = [
     description: "Bilingual launch post for Sinhala- and English-medium A/L Chemistry classes, with a separate theory schedule for each medium.",
     year: "",
     featured: true,
+    visible: true
+  },
+  {
+    id: "reel-chemistry-2029-opening",
+    title: "A/L Chemistry 2029 opening seminar reel",
+    categories: ["video", "education"],
+    size: "Video, 0:31",
+    video: "videos/reel-chemistry-2029-opening.mp4",
+    image: "images/portfolio/full/reel-chemistry-2029-opening.webp",
+    thumb: "images/portfolio/thumb/reel-chemistry-2029-opening.webp",
+    description: "Reel for a teacher's opening seminar, with a flip calendar, portrait, venue and contact number.",
+    year: "",
+    featured: false,
     visible: true
   },
   {
@@ -99,6 +115,19 @@ window.PORTFOLIO = [
     visible: true
   },
   {
+    id: "reel-aura-services",
+    title: "Aura Studio services video",
+    categories: ["video", "business"],
+    size: "Video, 0:51",
+    video: "videos/reel-aura-services.mp4",
+    image: "images/portfolio/full/reel-aura-services.webp",
+    thumb: "images/portfolio/thumb/reel-aura-services.webp",
+    description: "Our own services video, covering typesetting, print, social media and video design.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
     id: "land-sale-post",
     title: "Land sale announcement",
     categories: ["social", "business"],
@@ -130,6 +159,19 @@ window.PORTFOLIO = [
     image: "images/portfolio/full/cover-gravitational-fields.webp",
     thumb: "images/portfolio/thumb/cover-gravitational-fields.webp",
     description: "Special seminar cover for A/L Physics, built around a planet, its field lines and an orbiting mass.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "papers-science",
+    title: "O/L Science papers poster",
+    categories: ["social", "education"],
+    size: "Social media post",
+    image: "images/portfolio/full/papers-science.webp",
+    thumb: "images/portfolio/thumb/papers-science.webp",
+    order: "Science papers and books",
+    description: "Grade 11 Science model papers and target books, with prices.",
     year: "",
     featured: false,
     visible: true
@@ -172,6 +214,19 @@ window.PORTFOLIO = [
     visible: true
   },
   {
+    id: "reel-chemistry-2029-seminar",
+    title: "A/L Chemistry 2029 seminar reel",
+    categories: ["video", "education"],
+    size: "Video, 0:32",
+    video: "videos/reel-chemistry-2029-seminar.mp4",
+    image: "images/portfolio/full/reel-chemistry-2029-seminar.webp",
+    thumb: "images/portfolio/thumb/reel-chemistry-2029-seminar.webp",
+    description: "A second reel for the same seminar in a lighter style, with an animated date, map pin and bilingual text.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
     id: "al-physics-2029-syllabus-cover",
     title: "A/L Physics 2029 syllabus cover",
     categories: ["covers", "education"],
@@ -193,6 +248,19 @@ window.PORTFOLIO = [
     thumb: "images/portfolio/thumb/inkstich-visiting-card.webp",
     gallery: ["images/portfolio/full/inkstich-visiting-card-2.webp"],
     description: "A lighter card design for the same apparel brand, with a flowing ribbon in the brand colours across both sides.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "papers-chemistry",
+    title: "Chemistry papers and tutes poster",
+    categories: ["social", "education"],
+    size: "Social media post",
+    image: "images/portfolio/full/papers-chemistry.webp",
+    thumb: "images/portfolio/thumb/papers-chemistry.webp",
+    order: "Chemistry papers and tutes",
+    description: "Chemistry past papers from 2000 to 2026 and classified tutes, with bundle prices.",
     year: "",
     featured: false,
     visible: true
@@ -234,6 +302,20 @@ window.PORTFOLIO = [
     visible: true
   },
   {
+    id: "reel-papers-prices",
+    title: "Papers and tutes price video",
+    categories: ["video", "education"],
+    size: "Video, 0:30",
+    video: "videos/reel-papers-prices.mp4",
+    image: "images/portfolio/full/reel-papers-prices.webp",
+    thumb: "images/portfolio/thumb/reel-papers-prices.webp",
+    order: "papers and tutes",
+    description: "Science, Chemistry and Physics papers and tutes, with prices, in 30 seconds.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
     id: "cover-hydrostatics",
     title: "Hydrostatics tute cover",
     categories: ["covers", "education"],
@@ -265,6 +347,19 @@ window.PORTFOLIO = [
     image: "images/portfolio/full/cover-linear-momentum-sinhala.webp",
     thumb: "images/portfolio/thumb/cover-linear-momentum-sinhala.webp",
     description: "Sinhala-titled A/L Physics tute cover with a Newton's cradle and a momentum graph.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "papers-physics",
+    title: "Physics past papers poster",
+    categories: ["social", "education"],
+    size: "Social media post",
+    image: "images/portfolio/full/papers-physics.webp",
+    thumb: "images/portfolio/thumb/papers-physics.webp",
+    order: "Physics past paper books",
+    description: "Physics past paper questions from 1980 to 2026, sorted lesson by lesson into 11 books.",
     year: "",
     featured: false,
     visible: true
@@ -306,6 +401,20 @@ window.PORTFOLIO = [
     visible: true
   },
   {
+    id: "reel-past-papers",
+    title: "Past paper collection video",
+    categories: ["video", "education"],
+    size: "Video, 0:46",
+    video: "videos/reel-past-papers.mp4",
+    image: "images/portfolio/full/reel-past-papers.webp",
+    thumb: "images/portfolio/thumb/reel-past-papers.webp",
+    order: "past paper collections",
+    description: "A closer look at the Chemistry and Physics past paper collections and what's included.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
     id: "ol-commerce-banner",
     title: "O/L Commerce class banner",
     categories: ["banners", "education"],
@@ -342,6 +451,19 @@ window.PORTFOLIO = [
     visible: true
   },
   {
+    id: "papers-sft",
+    title: "Science for Technology poster",
+    categories: ["social", "education"],
+    size: "Social media post",
+    image: "images/portfolio/full/papers-sft.webp",
+    thumb: "images/portfolio/thumb/papers-sft.webp",
+    order: "Science for Technology papers and tutes",
+    description: "25 SFT model papers and 25 lesson-wise tutes, with prices.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
     id: "restaurant-food-menu",
     title: "Restaurant food menu",
     categories: ["banners", "hospitality", "business"],
@@ -367,6 +489,19 @@ window.PORTFOLIO = [
     visible: true
   },
   {
+    id: "papers-et",
+    title: "Engineering Technology poster",
+    categories: ["social", "education"],
+    size: "Social media post",
+    image: "images/portfolio/full/papers-et.webp",
+    thumb: "images/portfolio/thumb/papers-et.webp",
+    order: "Engineering Technology papers and tutes",
+    description: "25 ET model papers and 17 lesson-wise tutes, with prices.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
     id: "al-physics-2028-launch",
     title: "A/L Physics 2028 class launch",
     categories: ["social", "education"],
@@ -374,6 +509,48 @@ window.PORTFOLIO = [
     image: "images/portfolio/full/al-physics-2028-launch.webp",
     thumb: "images/portfolio/thumb/al-physics-2028-launch.webp",
     description: "Launch post for Sinhala- and English-medium A/L Physics classes, with a cut-out portrait and class locations.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "reel-chemistry-papers",
+    title: "Chemistry papers video",
+    categories: ["video", "education"],
+    size: "Video, 0:15",
+    video: "videos/reel-chemistry-papers.mp4",
+    image: "images/portfolio/full/reel-chemistry-papers.webp",
+    thumb: "images/portfolio/thumb/reel-chemistry-papers.webp",
+    order: "Chemistry papers and tutes",
+    description: "The Chemistry past papers and classified tutes, with the bundle price.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "reel-physics-papers",
+    title: "Physics papers video",
+    categories: ["video", "education"],
+    size: "Video, 0:15",
+    video: "videos/reel-physics-papers.mp4",
+    image: "images/portfolio/full/reel-physics-papers.webp",
+    thumb: "images/portfolio/thumb/reel-physics-papers.webp",
+    order: "Physics past paper books",
+    description: "The Physics past paper books, with the price for all 11.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "reel-science-papers",
+    title: "Science papers video",
+    categories: ["video", "education"],
+    size: "Video, 0:15",
+    video: "videos/reel-science-papers.mp4",
+    image: "images/portfolio/full/reel-science-papers.webp",
+    thumb: "images/portfolio/thumb/reel-science-papers.webp",
+    order: "Science papers and books",
+    description: "The Grade 11 Science model papers and target books, with the pack price.",
     year: "",
     featured: false,
     visible: true
@@ -579,6 +756,7 @@ window.PORTFOLIO = [
 window.PORTFOLIO_FILTERS = [
   { id: "all", label: "All" },
   { id: "social", label: "Social media" },
+  { id: "video", label: "Videos & reels" },
   { id: "flyers", label: "Flyers & handbills" },
   { id: "banners", label: "Banners & large format" },
   { id: "covers", label: "Cover pages" },

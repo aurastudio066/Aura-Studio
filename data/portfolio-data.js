@@ -103,6 +103,19 @@ window.PORTFOLIO = [
     visible: true
   },
   {
+    id: "papers-combined-maths",
+    title: "Combined Maths papers poster",
+    categories: ["social", "education"],
+    size: "Social media post",
+    image: "images/portfolio/full/papers-combined-maths.webp",
+    thumb: "images/portfolio/thumb/papers-combined-maths.webp",
+    order: "Combined Maths papers and tutes",
+    description: "25 Combined Maths model papers and 30 lesson-wise tutes, with prices.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
     id: "lumora-guest-card",
     title: "Lumora guest information card",
     categories: ["hospitality", "business"],
@@ -185,6 +198,19 @@ window.PORTFOLIO = [
     thumb: "images/portfolio/thumb/asha-hair-studio-card.webp",
     gallery: ["images/portfolio/full/asha-hair-studio-card-2.webp"],
     description: "Two-sided salon card in brown and cream, with a script name, the service list and an Instagram QR code.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "papers-biology",
+    title: "Biology papers poster",
+    categories: ["social", "education"],
+    size: "Social media post",
+    image: "images/portfolio/full/papers-biology.webp",
+    thumb: "images/portfolio/thumb/papers-biology.webp",
+    order: "Biology papers and tutes",
+    description: "25 Biology model papers and 21 lesson-wise tutes, with prices.",
     year: "",
     featured: false,
     visible: true

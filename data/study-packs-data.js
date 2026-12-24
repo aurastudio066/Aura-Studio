@@ -54,6 +54,32 @@ window.STUDY_PACKS = [
     video: "reel-physics-papers"
   },
   {
+    name: "Combined Maths",
+    about: "A/L Combined Maths. 25 model papers and 30 lesson-wise tutes.",
+    points: ["Final answers with every paper and tute", "1,664 questions in the tutes, 784 short and 880 long", "Pure and Applied, with drawings for frameworks, pulleys and rods", "Based on the NIE syllabus", "Unicode Word files with real Word equations, fully editable"],
+    prices: [
+      { item: "One model paper", now: 650 },
+      { item: "All 25 papers", was: 16250, now: 15000 },
+      { item: "One lesson tute", now: 650 },
+      { item: "All 30 tutes", was: 19500, now: 18000 }
+    ],
+    order: "Combined Maths papers and tutes",
+    poster: "papers-combined-maths"
+  },
+  {
+    name: "Biology",
+    about: "A/L Science. 25 model papers and 21 lesson-wise tutes.",
+    points: ["Answers for every Paper I and Paper II question", "1,734 MCQ, 84 structured and 160 essays in the tutes", "Labelled diagrams, graphs and pedigrees", "Checked against the NIE syllabus", "Unicode Word files, fully editable"],
+    prices: [
+      { item: "One model paper", now: 650 },
+      { item: "All 25 papers", was: 16250, now: 15000 },
+      { item: "One lesson tute", now: 650 },
+      { item: "All 21 tutes", was: 13650, now: 12600 }
+    ],
+    order: "Biology papers and tutes",
+    poster: "papers-biology"
+  },
+  {
     name: "Science for Technology",
     about: "25 model papers and 25 lesson-wise tutes.",
     points: ["Answer key with every paper", "Checked against the NIE syllabus", "Unicode Word files, fully editable"],

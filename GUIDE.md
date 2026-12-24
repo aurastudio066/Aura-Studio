@@ -148,15 +148,11 @@ TikTok and Instagram stay hidden until you add a link. Once you do, they appear 
 
 ---
 
-## Add customer feedback
+## Customer feedback
 
-Feedback from the site comes to your WhatsApp. To show it on the Feedback page, open `data/feedback-data.js` and add one line inside the brackets:
+Customers write on the Feedback page. It is saved in your Google Sheet and shows on the page by itself.
 
-```js
-  { name: "Customer name", text: "What the customer wrote." },
-```
-
-Use only real feedback, in the customer's own words. Delete a line to remove it.
+To remove a feedback, open the Google Sheet and delete its row. It goes from the page in about a minute.
 
 ---
 

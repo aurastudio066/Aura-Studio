@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="css/tokens.css?v=5">
 <link rel="stylesheet" href="css/layout.css?v=5">
 <link rel="stylesheet" href="css/home.css?v=6">
-<link rel="stylesheet" href="css/glass.css?v=12">
+<link rel="stylesheet" href="css/glass.css?v=13">
 </head>
 <body class="page-feedback">
 <a class="skip" href="#main">Skip to content</a>
@@ -87,7 +87,7 @@
 
 <main id="main">
 
-<!-- CUSTOMER FEEDBACK: the feedback that shows here comes from data/feedback-data.js -->
+<!-- CUSTOMER FEEDBACK: saved in and read from a Google Sheet. See data/feedback-data.js -->
 <section class="page-top sec" id="feedback" aria-labelledby="fb-title">
   <div class="wrap">
     <h1 class="sh" id="fb-title"><span class="hl">Customer feedback</span></h1>
@@ -98,8 +98,9 @@
         <form class="form" id="fb-form" novalidate>
           <div class="field"><label for="fb-name">Your name</label><input id="fb-name" name="name" autocomplete="name" maxlength="60" required placeholder="Nimal Perera"><p class="err" id="e-fb-name"></p></div>
           <div class="field"><label for="fb-text">Your feedback</label><textarea id="fb-text" name="feedback" rows="8" maxlength="300" required placeholder="What did we make for you, and how was it?" aria-describedby="fb-left"></textarea><p class="fb-left" id="fb-left"></p><p class="err" id="e-fb-text"></p></div>
-          <button class="btn btn-primary btn-block" type="submit"><span class="i-wa"></span>Send feedback</button>
-          <p class="form-note">This opens WhatsApp with your feedback ready to send. We may show your name and feedback on this page.</p>
+          <input class="fb-more" id="fb-more" name="more" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-primary btn-block" type="submit">Submit feedback</button>
+          <p class="form-note">Your name and feedback will show on this page for everyone to see.</p>
           <p class="form-status" id="fb-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -149,10 +150,10 @@
 <a class="wa-fab js-wa" id="wa-fab" data-msg="Hi Aura Studio, I'd like to talk about a design." href="#" target="_blank" rel="noopener" aria-label="Chat with Aura Studio on WhatsApp"><span class="i-wa"></span></a>
 
 <script src="data/site-config.js"></script>
-<script src="data/feedback-data.js"></script>
+<script src="data/feedback-data.js?v=2"></script>
 <script src="js/icons.js"></script>
 <script src="js/common.js"></script>
 <script src="js/home.js?v=9"></script>
-<script src="js/feedback.js"></script>
+<script src="js/feedback.js?v=2"></script>
 </body>
 </html>

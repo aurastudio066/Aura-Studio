@@ -10,12 +10,13 @@ Everything you need to update the site yourself and put it online. You only ever
 
 | Folder / file | What it is |
 |---|---|
-| `index.html` | Main page: first screen and the seven glass boxes |
+| `index.html` | Main page: first screen and the eight glass boxes |
 | `about.html` | About, why choose us, our process |
 | `services.html` | Services, design categories, recent work |
 | `papers.html` | Tute packs: subjects first, then the details of one subject |
 | `typing.html` | Typing service and typing samples |
 | `social.html` | Social media, reels, build your own package |
+| `feedback.html` | Customer feedback: write and watch |
 | `contact.html` | Contact details and message form |
 | `portfolio.html` | Full portfolio with filters and lightbox |
 | `data/` | **All the content you'll edit**: contact details, designs, services, packages |
@@ -147,6 +148,18 @@ TikTok and Instagram stay hidden until you add a link. Once you do, they appear 
 
 ---
 
+## Add customer feedback
+
+Feedback from the site comes to your WhatsApp. To show it on the Feedback page, open `data/feedback-data.js` and add one line inside the brackets:
+
+```js
+  { name: "Customer name", text: "What the customer wrote." },
+```
+
+Use only real feedback, in the customer's own words. Delete a line to remove it.
+
+---
+
 ## 7. Change colours
 
 Open `css/tokens.css`. All colours are at the top:
@@ -168,7 +181,7 @@ The glass cards, the glowing background and the light purple buttons are in `css
 | Text | Where |
 |---|---|
 | Hero headline and buttons | `index.html`, section `2. HERO` |
-| Seven glass boxes on the main page | `index.html`, section `3. PAGES` |
+| Eight glass boxes on the main page | `index.html`, section `3. PAGES` |
 | About paragraph and focus list | `about.html`, section `3. ABOUT` |
 | Why choose us, process steps | `about.html`, sections `WHY CHOOSE` and `OUR PROCESS` |
 | Call to action | `index.html`, section `11` |
@@ -177,7 +190,7 @@ The glass cards, the glowing background and the light purple buttons are in `css
 | Portfolio titles and descriptions | `data/portfolio-data.js` |
 | Page title in Google and link previews | `<title>` and `description` at the top of each `.html` page |
 
-The menu and the footer are repeated on every page. If you change a menu word, change it on all 8 pages.
+The menu and the footer are repeated on every page. If you change a menu word, change it on all 9 pages.
 
 Each section starts with a comment like `<!-- 3. ABOUT -->`, so use your editor's search to find it. Change only the words between the tags.
 

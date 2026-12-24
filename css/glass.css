@@ -206,6 +206,8 @@ html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
 /* ---------- Customer feedback ---------- */
 .fb{display:grid;gap:44px}
 .fb-part{min-width:0}
+.fb-more{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form .btn[disabled]{opacity:.6;cursor:default}
 #fb-text{min-height:230px}
 .fb-left{margin:0;font-size:14px;color:var(--text-2);text-align:right}
 .fb-stage{position:relative;overflow:hidden;min-height:260px;border-radius:26px;background:radial-gradient(90% 80% at 50% 110%,rgba(157,78,221,.6),transparent 75%),var(--glass);border:1px solid var(--edge);box-shadow:var(--lift)}

@@ -62,13 +62,40 @@
   }
   $("#cats").innerHTML = (window.DESIGN_CATEGORIES || []).map(function (c) {
     var n = countFor(c.filter);
-    var unit = c.filter === "typesetting" ? (n === 1 ? "document" : "documents") : (n === 1 ? "design" : "designs");
+    var unit = c.filter === "video" ? (n === 1 ? "video" : "videos") : c.filter === "typesetting" ? (n === 1 ? "document" : "documents") : (n === 1 ? "design" : "designs");
     return '<li><a class="cat" href="' + esc(PORTFOLIO_URL + "#" + c.filter) + '">' +
       '<span class="mat"><img src="' + esc(src(c.cover)) + '" alt="" loading="lazy" decoding="async"></span>' +
       "<b>" + esc(c.title) + '</b><span class="n">' + n + " " + unit + "</span></a></li>";
   }).join("");
 
   /* ---------- 7. Typesetting & academic work ---------- */
+  var PACKS = window.STUDY_PACKS || [];
+  function rs(n) { return "Rs.\u00a0" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function was(p) { return p.was ? '<s><span class="sr-only">Was </span>' + rs(p.was) + "</s>" : ""; }
+  if (!PACKS.length) $("#papers").hidden = true;
+  $("#packs").innerHTML = PACKS.map(function (p) {
+    var b = p.bundle, links = "";
+    if (p.video) links += '<a class="text-link" href="' + esc(PORTFOLIO_URL + "#p-" + p.video) + '">Watch the video</a>';
+    if (p.poster) links += '<a class="text-link" href="' + esc(PORTFOLIO_URL + "#p-" + p.poster) + '">See the poster</a>';
+    return '<article class="pack"><h3>' + esc(p.name) + '</h3><p class="pack-about">' + esc(p.about) + "</p>" +
+      '<ul class="pack-points">' + (p.points || []).map(function (x) { return "<li>" + CHECK + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul>" +
+      '<ul class="pack-prices">' + (p.prices || []).map(function (r) {
+        return "<li><span>" + esc(r.item) + (r.note ? "<small>" + esc(r.note) + "</small>" : "") + '</span><span class="pr">' + was(r) + "<b>" + rs(r.now) + "</b></span></li>";
+      }).join("") + "</ul>" +
+      (b ? '<div class="pack-bundle"><p><b>' + esc(b.name) + "</b><small>" + esc(b.note || "") + '</small></p><p class="pr">' + was(b) + "<b>" + rs(b.now) + "</b>" +
+        (b.was ? "<small>Save " + rs(b.was - b.now) + "</small>" : "") + "</p></div>" : "") +
+      '<div class="pack-actions"><a class="btn btn-solid" href="' + esc(wa("Hi Aura Studio, I'd like to order the " + p.order + ". Please send me the details and a sample.")) + '" target="_blank" rel="noopener"><span class="i-wa"></span>Order on WhatsApp</a>' + links + "</div></article>";
+  }).join("");
+
+  /* ---------- Reels row ---------- */
+  var REELS = (window.HOME_REELS || []).map(function (id) { return PORTFOLIO.filter(function (p) { return p.id === id && p.video; })[0]; }).filter(Boolean);
+  if (!REELS.length) $("#reels-block").hidden = true;
+  $("#reels").innerHTML = REELS.map(function (p) {
+    return '<a class="reel" href="' + esc(PORTFOLIO_URL + "#p-" + p.id) + '"><span class="reel-ph"><img src="' + esc(src(p.thumb || p.image)) + '" alt="" loading="lazy" decoding="async">' +
+      '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></span>' +
+      '<span class="t">' + esc(p.title) + '</span><span class="m">' + esc(p.size || "") + "</span></a>";
+  }).join("");
+
   var tabs = $$(".seg [role=tab]"), panel = $("#ts-panel");
   function listJoin(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
   function renderTs(medium) {
@@ -116,7 +143,7 @@
 
   /* ---------- 8. Packages ---------- */
   var PACKAGES = window.PACKAGES || [];
-  if (!PACKAGES.length) { $("#packages").hidden = true; $(".pk-title").hidden = true; }
+  if (!PACKAGES.length) { $("#packages").hidden = true; $(".pk-packages").hidden = true; }
   $("#packages").innerHTML = PACKAGES.map(function (p) {
     var lines = (p.includes || []);
     var ready = lines.filter(function (line) { return !/\[[^\]]*\]/.test(line); });

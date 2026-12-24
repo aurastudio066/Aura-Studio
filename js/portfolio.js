@@ -33,7 +33,7 @@
     if (p.visible === false || !p.image) return;
     var cats = Array.isArray(p.categories) ? p.categories : [p.categories || p.category].filter(Boolean);
     items.push({
-      kind: "design", id: p.id, title: p.title, cats: cats,
+      kind: "design", video: p.video || "", order: p.order || "", id: p.id, title: p.title, cats: cats,
       meta: [p.size, p.year].filter(Boolean).join(", "),
       desc: p.description || "",
       cover: p.thumb || p.image,
@@ -109,7 +109,8 @@
     visible.forEach(function (it, i) {
       buckets[i % cols] += '<button type="button" class="item ' + (it.kind === "doc" ? "doc " : "") + (animate ? "in" : "") +
         '" style="--i:' + Math.min(i, 12) + '" data-i="' + i + '">' +
-        '<span class="ph wait"><img src="' + esc(src(it.cover)) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async"></span>' +
+        '<span class="ph wait"><img src="' + esc(src(it.cover)) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' +
+        (it.video ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>' : "") + "</span>" +
         '<span class="t">' + esc(it.title) + '</span><span class="m">' + esc(it.meta) + "</span></button>";
     });
     if (SITE.facebook) {
@@ -136,6 +137,8 @@
   /* ---------- Lightbox ---------- */
   var lb = document.getElementById("lb");
   var lbImg = document.getElementById("lb-img");
+  var lbVideo = document.getElementById("lb-video");
+  function stopVideo() { lbVideo.pause(); lbVideo.removeAttribute("src"); lbVideo.load(); lbVideo.hidden = true; }
   var lbThumbs = document.getElementById("lb-thumbs");
   var idx = 0, sub = 0, opener = null;
 
@@ -147,6 +150,7 @@
     lb.querySelector(".lb-x").focus();
   }
   function closeLb() {
+    stopVideo();
     lb.hidden = true;
     document.documentElement.style.overflow = "";
     setHash(current === "all" ? "" : current);
@@ -178,7 +182,9 @@
       lbThumbs.hidden = true; lbThumbs.innerHTML = "";
     }
 
-    var ask = it.kind === "doc"
+    document.getElementById("lb-wa-text").textContent = it.order ? "Order on WhatsApp" : "Ask for something similar";
+    var ask = it.order ? "Hi Aura Studio, I'd like to order the " + it.order + ". Please send me the details and a sample."
+      : it.kind === "doc"
       ? "Hi Aura Studio, I saw your " + it.medium + "-medium " + it.type.toLowerCase() + " sample on your website and I'd like typesetting done."
       : 'Hi Aura Studio, I saw "' + it.title + '" on your website and I\'d like something similar.';
     document.getElementById("lb-wa").href = waLink(ask);
@@ -189,6 +195,17 @@
   }
   function showImage() {
     var it = visible[idx];
+    var isVideo = !!it.video && sub === 0;
+    if (!lbVideo.hidden) stopVideo();
+    lbImg.hidden = isVideo;
+    if (isVideo) {
+      lbVideo.poster = src(it.images[0]);
+      lbVideo.src = it.video;
+      lbVideo.setAttribute("aria-label", it.title);
+      lbVideo.hidden = false;
+      /* Plays straight away after a tap. If the browser blocks that, the play button is there. */
+      var pl = lbVideo.play(); if (pl && pl.catch) pl.catch(function () {});
+    }
     lbImg.src = src(it.images[sub]);
     lbImg.alt = it.title + (it.images.length > 1 ? ", image " + (sub + 1) + " of " + it.images.length : "");
     lbThumbs.querySelectorAll("button").forEach(function (b) {
@@ -208,11 +225,12 @@
 
   document.addEventListener("keydown", function (e) {
     if (lb.hidden) return;
+    if (e.target === lbVideo && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;  /* arrows seek inside a focused video */
     if (e.key === "Escape") { closeLb(); return; }
     if (e.key === "ArrowLeft") step(-1);
     if (e.key === "ArrowRight") step(1);
     if (e.key === "Tab") {
-      var f = lb.querySelectorAll("button:not([hidden]), a[href]");
+      var f = lb.querySelectorAll("button:not([hidden]), a[href], video[controls]");
       f = Array.prototype.filter.call(f, function (el) { return el.offsetParent !== null; });
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
@@ -253,7 +271,7 @@
   readHash();
   /* Links that only change the #part (e.g. from the footer or a shared link) */
   window.addEventListener("hashchange", function () {
-    if (!lb.hidden) { lb.hidden = true; document.documentElement.style.overflow = ""; }
+    if (!lb.hidden) { stopVideo(); lb.hidden = true; document.documentElement.style.overflow = ""; }
     readHash();
   });
 })();

@@ -141,21 +141,65 @@
   });
   renderTs("Sinhala");
 
-  /* ---------- 8. Packages ---------- */
-  var PACKAGES = window.PACKAGES || [];
-  if (!PACKAGES.length) { $("#packages").hidden = true; $(".pk-packages").hidden = true; }
-  $("#packages").innerHTML = PACKAGES.map(function (p) {
-    var lines = (p.includes || []);
-    var ready = lines.filter(function (line) { return !/\[[^\]]*\]/.test(line); });
-    var items = ready.map(function (line) { return "<li>" + CHECK + "<span>" + esc(line) + "</span></li>"; }).join("");
-    if (ready.length < lines.length) items += '<li class="ask">' + CHECK + "<span>Ask us on WhatsApp for the full details</span></li>";
-    var plats = (p.platforms || []);
-    return '<article class="pkg"><div class="pkg-top"><p class="pkg-name">' + esc(p.name) + "</p></div>" +
-      '<div class="pl" role="img" aria-label="' + esc(plats.join(", ")) + '">' + plats.map(function (x) { return svg(PLATFORM_ICON[x]); }).join("") +
-      '<span class="pl-t">' + esc(plats.join(" + ")) + "</span></div>" +
-      "<ul>" + items + "</ul>" +
-      '<a class="btn btn-mist" href="' + esc(wa("Hi Aura Studio, I'm interested in the " + p.name + " package.")) + '" target="_blank" rel="noopener"><span class="i-wa"></span>Get this package</a></article>';
-  }).join("");
+  /* ---------- 8. Build your own package ---------- */
+  var PB = window.PACKAGE_BUILDER;
+  if (!PB) $("#builder-block").hidden = true;
+  else {
+    var pb = $("#builder");
+    var tick = function (group, list, icons) {
+      return list.map(function (x, i) {
+        return '<label class="pb-tick"><input type="checkbox" name="' + group + '" value="' + esc(x.name) + '"' + (x.on ? " checked" : "") + '><span>' +
+          (icons ? svg(PLATFORM_ICON[x.name]) : "") + esc(x.name) + "</span></label>";
+      }).join("");
+    };
+    pb.innerHTML =
+      '<div class="pb-choices">' +
+      '<fieldset><legend>Pages we look after</legend><div class="pb-ticks">' + tick("platform", PB.platforms || [], true) + "</div></fieldset>" +
+      '<fieldset><legend>How many each month</legend>' + (PB.amounts || []).map(function (x, i) {
+        return '<div class="pb-row"><label for="pb-n' + i + '">' + esc(x.title) + '</label><div class="pb-step">' +
+          '<button type="button" data-i="' + i + '" data-d="-1" aria-label="Fewer ' + esc(x.many) + '">\u2212</button>' +
+          '<input id="pb-n' + i + '" type="number" inputmode="numeric" min="0" max="' + x.max + '" value="' + x.start + '">' +
+          '<button type="button" data-i="' + i + '" data-d="1" aria-label="More ' + esc(x.many) + '">+</button></div></div>';
+      }).join("") + "</fieldset>" +
+      ((PB.extras || []).length ? '<fieldset><legend>Add if you need</legend><div class="pb-ticks">' + tick("extra", PB.extras, false) + "</div></fieldset>" : "") +
+      '</div><div class="pb-sum"><p class="pb-h">Your package</p><ul id="pb-list" aria-live="polite"></ul><p class="pb-err" id="pb-err" role="alert"></p>' +
+      '<button class="btn btn-mist" type="submit"><span class="i-wa"></span>Send my package</button></div>';
+
+    var pbNum = function (i) {
+      var n = parseInt($("#pb-n" + i).value, 10);
+      return isNaN(n) ? 0 : Math.max(0, Math.min(PB.amounts[i].max, n));
+    };
+    var pbTicked = function (group) { return $$('input[name="' + group + '"]:checked', pb).map(function (x) { return x.value; }); };
+    var pbLines = function () {
+      var out = [], pages = pbTicked("platform");
+      if (pages.length) out.push((pages.length > 1 ? "Pages: " : "Page: ") + listJoin(pages));
+      (PB.amounts || []).forEach(function (x, i) { var n = pbNum(i); if (n) out.push(n + " " + (n === 1 ? x.one : x.many) + " each month"); });
+      return out.concat(pbTicked("extra"));
+    };
+    var pbDraw = function () {
+      $("#pb-list").innerHTML = pbLines().map(function (l) { return "<li>" + CHECK + "<span>" + esc(l) + "</span></li>"; }).join("") || "<li>Nothing chosen yet</li>";
+      $("#pb-err").textContent = "";
+    };
+    pb.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-d]"); if (!b) return;
+      var i = Number(b.getAttribute("data-i"));
+      $("#pb-n" + i).value = Math.max(0, Math.min(PB.amounts[i].max, pbNum(i) + Number(b.getAttribute("data-d"))));
+      pbDraw();
+    });
+    pb.addEventListener("input", pbDraw);
+    pb.addEventListener("change", function (e) {
+      if (e.target.type === "number") { var i = Number(e.target.id.slice(4)); e.target.value = pbNum(i); pbDraw(); }
+    });
+    pb.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!pbTicked("platform").length) { $("#pb-err").textContent = "Choose at least one page."; $('input[name="platform"]', pb).focus(); return; }
+      if (!(PB.amounts || []).some(function (x, i) { return pbNum(i) > 0; }) && !pbTicked("extra").length) { $("#pb-err").textContent = "Choose how many posts or videos you need."; $("#pb-n0").focus(); return; }
+      var link = wa("Hi Aura Studio, I'd like this social media package:\n\n- " + pbLines().join("\n- ") + "\n\nPlease send me a price.");
+      var w = window.open(link, "_blank");
+      if (w) { try { w.opener = null; } catch (err) { /* ignore */ } } else window.location.href = link;
+    });
+    pbDraw();
+  }
 
   /* ---------- 12. Contact form → WhatsApp ---------- */
   var form = $("#form");

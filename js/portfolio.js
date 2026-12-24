@@ -29,6 +29,7 @@
 
   /* ---------- Build one list of items from both data files ---------- */
   var items = [];
+  function lower(t) { return /^[A-Z]{2}/.test(t) ? t : t.toLowerCase(); }  /* keeps "MCQ" in capitals */
   (window.PORTFOLIO || []).forEach(function (p) {
     if (p.visible === false || !p.image) return;
     var cats = Array.isArray(p.categories) ? p.categories : [p.categories || p.category].filter(Boolean);
@@ -48,7 +49,7 @@
     items.push({
       kind: "doc", id: d.id, title: d.title, cats: ["typesetting"],
       meta: d.medium + " medium, " + d.type + (d.pageCount ? ", " + d.pageCount + " pages" : ""),
-      desc: d.level + " " + d.subject + " " + d.type.toLowerCase() + ", typeset in " + d.medium + ".",
+      desc: d.level + " " + d.subject + " " + lower(d.type) + ", typeset in " + d.medium + ".",
       cover: th[0], images: d.pages, thumbs: th, tags: d.features || [],
       note: d.pageCount ? "Preview of " + d.pages.length + " of " + d.pageCount + " pages." : "",
       medium: d.medium, type: d.type
@@ -185,7 +186,7 @@
     document.getElementById("lb-wa-text").textContent = it.order ? "Order on WhatsApp" : "Ask for something similar";
     var ask = it.order ? "Hi Aura Studio, I'd like to order the " + it.order + ". Please send me the details and a sample."
       : it.kind === "doc"
-      ? "Hi Aura Studio, I saw your " + it.medium + "-medium " + it.type.toLowerCase() + " sample on your website and I'd like typesetting done."
+      ? "Hi Aura Studio, I saw your " + it.medium + "-medium " + lower(it.type) + " sample on your website and I'd like typesetting done."
       : 'Hi Aura Studio, I saw "' + it.title + '" on your website and I\'d like something similar.';
     document.getElementById("lb-wa").href = waLink(ask);
 

@@ -74,19 +74,47 @@
   function rs(n) { return "Rs.\u00a0" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function was(p) { return p.was ? '<s><span class="sr-only">Was </span>' + rs(p.was) + "</s>" : ""; }
   if ($("#papers") && !PACKS.length) $("#papers").hidden = true;
-  if ($("#packs")) $("#packs").innerHTML = PACKS.map(function (p) {
-    var b = p.bundle, links = "";
-    if (p.video) links += '<a class="text-link" href="' + esc(PORTFOLIO_URL + "#p-" + p.video) + '">Watch the video</a>';
-    if (p.poster) links += '<a class="text-link" href="' + esc(PORTFOLIO_URL + "#p-" + p.poster) + '">See the poster</a>';
-    return '<article class="pack"><h3>' + esc(p.name) + '</h3><p class="pack-about">' + esc(p.about) + "</p>" +
+  function packId(p) { return "pack-" + p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
+  function posterOf(p) { return PORTFOLIO.filter(function (x) { return x.id === p.poster; })[0]; }
+  function packHtml(p) {
+    var b = p.bundle, art = posterOf(p);
+    return '<a class="btn btn-line pack-back" href="#subjects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All subjects</a>' +
+      '<div class="pack-view"><article class="pack">' +
       '<ul class="pack-points">' + (p.points || []).map(function (x) { return "<li>" + CHECK + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul>" +
       '<ul class="pack-prices">' + (p.prices || []).map(function (r) {
         return "<li><span>" + esc(r.item) + (r.note ? "<small>" + esc(r.note) + "</small>" : "") + '</span><span class="pr">' + was(r) + "<b>" + rs(r.now) + "</b></span></li>";
       }).join("") + "</ul>" +
       (b ? '<div class="pack-bundle"><p><b>' + esc(b.name) + "</b><small>" + esc(b.note || "") + '</small></p><p class="pr">' + was(b) + "<b>" + rs(b.now) + "</b>" +
         (b.was ? "<small>Save " + rs(b.was - b.now) + "</small>" : "") + "</p></div>" : "") +
-      '<div class="pack-actions"><a class="btn btn-solid" href="' + esc(wa("Hi Aura Studio, I'd like to order the " + p.order + ". Please send me the details and a sample.")) + '" target="_blank" rel="noopener"><span class="i-wa"></span>Order on WhatsApp</a>' + links + "</div></article>";
-  }).join("");
+      '<div class="pack-actions"><a class="btn btn-solid" href="' + esc(wa("Hi Aura Studio, I'd like to order the " + p.order + ". Please send me the details and a sample.")) + '" target="_blank" rel="noopener"><span class="i-wa"></span>Order on WhatsApp</a>' +
+      (p.video ? '<a class="text-link" href="' + esc(PORTFOLIO_URL + "#p-" + p.video) + '">Watch the video</a>' : "") + "</div></article>" +
+      (art ? '<a class="pack-poster" href="' + esc(PORTFOLIO_URL + "#p-" + p.poster) + '"><img src="' + esc(src(art.image)) + '" alt="' + esc(p.name) + ' poster. Open it full size." width="1600" height="2000" decoding="async"></a>' : "") + "</div>";
+  }
+  var packBox = $("#packs"), subjects = $("#subjects");
+  if (packBox && subjects) {
+    var packTitle = $("#papers-title .hl"), packLede = $("#papers-lede"), listTitle = packTitle.textContent, listLede = packLede.textContent, pageTitle = document.title;
+    subjects.innerHTML = PACKS.map(function (p) {
+      var art = posterOf(p), low = Math.min.apply(null, (p.prices || []).map(function (r) { return r.now; }));
+      return '<li><a class="tile" href="#' + packId(p) + '"><span class="tile-pic poster" aria-hidden="true">' + (art ? '<img src="' + esc(src(art.thumb || art.image)) + '" alt="" width="640" height="800" decoding="async">' : "") + "</span>" +
+        "<b>" + esc(p.name) + '</b><span class="tx">From ' + rs(low) + "</span></a></li>";
+    }).join("");
+    /* The address decides what shows: papers.html is the list, papers.html#pack-physics is one subject */
+    var showPack = function (move) {
+      var p = PACKS.filter(function (x) { return "#" + packId(x) === location.hash; })[0];
+      subjects.hidden = !!p; packBox.hidden = !p;
+      packBox.innerHTML = p ? packHtml(p) : "";
+      packTitle.textContent = p ? p.name : listTitle;
+      packLede.textContent = p ? p.about : listLede;
+      document.title = p ? p.name + " tute pack | Aura Studio" : pageTitle;
+      if (p) paintIcons(packBox);
+      if (move) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        var t = $("#papers-title"); t.tabIndex = -1; t.focus({ preventScroll: true });
+      }
+    };
+    window.addEventListener("hashchange", function () { showPack(true); });
+    showPack(false);
+  }
 
   /* ---------- Reels row ---------- */
   var REELS = (window.HOME_REELS || []).map(function (id) { return PORTFOLIO.filter(function (p) { return p.id === id && p.video; })[0]; }).filter(Boolean);

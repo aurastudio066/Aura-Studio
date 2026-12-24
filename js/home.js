@@ -93,10 +93,19 @@
   var packBox = $("#packs"), subjects = $("#subjects");
   if (packBox && subjects) {
     var packTitle = $("#papers-title .hl"), packLede = $("#papers-lede"), listTitle = packTitle.textContent, listLede = packLede.textContent, pageTitle = document.title;
-    subjects.innerHTML = PACKS.map(function (p) {
+    var tileHtml = function (p) {
       var art = posterOf(p);
       return '<li><a class="tile" href="#' + packId(p) + '"><span class="tile-pic poster" aria-hidden="true">' + (art ? '<img src="' + esc(src(art.thumb || art.image)) + '" alt="" width="640" height="800" decoding="async">' : "") + "</span>" +
         "<b>" + esc(p.name) + "</b></a></li>";
+    };
+    var groups = [];
+    PACKS.forEach(function (p) {
+      var name = p.group || "Other subjects", g = groups.filter(function (x) { return x.name === name; })[0];
+      if (!g) groups.push(g = { name: name, packs: [] });
+      g.packs.push(p);
+    });
+    subjects.innerHTML = groups.map(function (g) {
+      return '<section class="subject-group"><h2 class="pk-title"><span class="hl">' + esc(g.name) + '</span></h2><ul class="tiles subjects">' + g.packs.map(tileHtml).join("") + "</ul></section>";
     }).join("");
     /* The address decides what shows: papers.html is the list, papers.html#pack-physics is one subject */
     var showPack = function (move) {

@@ -94,9 +94,9 @@
   if (packBox && subjects) {
     var packTitle = $("#papers-title .hl"), packLede = $("#papers-lede"), listTitle = packTitle.textContent, listLede = packLede.textContent, pageTitle = document.title;
     subjects.innerHTML = PACKS.map(function (p) {
-      var art = posterOf(p), low = Math.min.apply(null, (p.prices || []).map(function (r) { return r.now; }));
+      var art = posterOf(p);
       return '<li><a class="tile" href="#' + packId(p) + '"><span class="tile-pic poster" aria-hidden="true">' + (art ? '<img src="' + esc(src(art.thumb || art.image)) + '" alt="" width="640" height="800" decoding="async">' : "") + "</span>" +
-        "<b>" + esc(p.name) + '</b><span class="tx">From ' + rs(low) + "</span></a></li>";
+        "<b>" + esc(p.name) + "</b></a></li>";
     }).join("");
     /* The address decides what shows: papers.html is the list, papers.html#pack-physics is one subject */
     var showPack = function (move) {

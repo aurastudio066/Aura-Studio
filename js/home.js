@@ -1,8 +1,9 @@
 /* =========================================================
-   AURA STUDIO — HOMEPAGE BEHAVIOUR
+   AURA STUDIO — PAGE SECTIONS
    Builds the services, featured work, categories, typesetting
    samples and packages from the data files, and sends the
-   contact form to WhatsApp. You shouldn't need to edit this file.
+   contact form to WhatsApp. Every page uses this file; each part
+   runs only on the page that has it. You shouldn't need to edit this file.
    ========================================================= */
 (function () {
   "use strict";
@@ -19,7 +20,7 @@
   function symbolHtml(s) {
     return esc(s).replace(/([\u0D80-\u0DFF\u200D]+)/g, '<span class="si">$1</span>');
   }
-  $("#services-list").innerHTML = SERVICES.map(function (s) {
+  if ($("#services-list")) $("#services-list").innerHTML = SERVICES.map(function (s) {
     var hasEx = !!s.examples;
     var href = hasEx ? PORTFOLIO_URL + "#" + s.examples : wa("Hi Aura Studio, I'd like to ask about " + s.title + ".");
     return '<li><a class="svc" href="' + esc(href) + '"' + (hasEx ? "" : ' target="_blank" rel="noopener"') + ">" +
@@ -29,7 +30,7 @@
   }).join("");
   /* Phones show the first 6 services, with a button for the rest */
   var svcList = $("#services-list");
-  if (SERVICES.length > 6) {
+  if (svcList && SERVICES.length > 6) {
     svcList.classList.add("collapsed");
     var more = document.createElement("button");
     more.type = "button"; more.className = "btn btn-line more-svc";
@@ -41,12 +42,12 @@
     svcList.insertAdjacentElement("afterend", more);
   }
   var select = $("#f-service");
-  SERVICES.forEach(function (s) {
+  if (select) SERVICES.forEach(function (s) {
     var o = document.createElement("option"); o.value = s.title; o.textContent = s.title; select.appendChild(o);
   });
 
   /* ---------- 5. Featured work ---------- */
-  $("#featured").innerHTML = PORTFOLIO.filter(function (p) { return p.featured; }).slice(0, 8).map(function (p, i) {
+  if ($("#featured")) $("#featured").innerHTML = PORTFOLIO.filter(function (p) { return p.featured; }).slice(0, 8).map(function (p, i) {
     return '<a class="wk" href="' + esc(PORTFOLIO_URL + "#p-" + p.id) + '">' +
       '<span class="mat"><img src="' + esc(src(p.thumb || p.image)) + '" alt="' + esc(p.title) + '" loading="' + (i < 2 ? "eager" : "lazy") + '" decoding="async"></span>' +
       '<span class="t">' + esc(p.title) + '</span><span class="m">' + esc(p.size || "") + "</span></a>";
@@ -60,7 +61,7 @@
       return c.indexOf(f) !== -1;
     }).length;
   }
-  $("#cats").innerHTML = (window.DESIGN_CATEGORIES || []).map(function (c) {
+  if ($("#cats")) $("#cats").innerHTML = (window.DESIGN_CATEGORIES || []).map(function (c) {
     var n = countFor(c.filter);
     var unit = c.filter === "video" ? (n === 1 ? "video" : "videos") : c.filter === "typesetting" ? (n === 1 ? "document" : "documents") : (n === 1 ? "design" : "designs");
     return '<li><a class="cat" href="' + esc(PORTFOLIO_URL + "#" + c.filter) + '">' +
@@ -72,8 +73,8 @@
   var PACKS = window.STUDY_PACKS || [];
   function rs(n) { return "Rs.\u00a0" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function was(p) { return p.was ? '<s><span class="sr-only">Was </span>' + rs(p.was) + "</s>" : ""; }
-  if (!PACKS.length) $("#papers").hidden = true;
-  $("#packs").innerHTML = PACKS.map(function (p) {
+  if ($("#papers") && !PACKS.length) $("#papers").hidden = true;
+  if ($("#packs")) $("#packs").innerHTML = PACKS.map(function (p) {
     var b = p.bundle, links = "";
     if (p.video) links += '<a class="text-link" href="' + esc(PORTFOLIO_URL + "#p-" + p.video) + '">Watch the video</a>';
     if (p.poster) links += '<a class="text-link" href="' + esc(PORTFOLIO_URL + "#p-" + p.poster) + '">See the poster</a>';
@@ -89,8 +90,8 @@
 
   /* ---------- Reels row ---------- */
   var REELS = (window.HOME_REELS || []).map(function (id) { return PORTFOLIO.filter(function (p) { return p.id === id && p.video; })[0]; }).filter(Boolean);
-  if (!REELS.length) $("#reels-block").hidden = true;
-  $("#reels").innerHTML = REELS.map(function (p) {
+  if ($("#reels-block") && !REELS.length) $("#reels-block").hidden = true;
+  if ($("#reels")) $("#reels").innerHTML = REELS.map(function (p) {
     return '<a class="reel" href="' + esc(PORTFOLIO_URL + "#p-" + p.id) + '"><span class="reel-ph"><img src="' + esc(src(p.thumb || p.image)) + '" alt="" loading="lazy" decoding="async">' +
       '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></span>' +
       '<span class="t">' + esc(p.title) + '</span><span class="m">' + esc(p.size || "") + "</span></a>";
@@ -139,12 +140,12 @@
       var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); renderTs(n.getAttribute("data-medium"));
     });
   });
-  renderTs("Sinhala");
+  if (panel) renderTs("Sinhala");
 
   /* ---------- 8. Build your own package ---------- */
   var PB = window.PACKAGE_BUILDER;
-  if (!PB) $("#builder-block").hidden = true;
-  else {
+  if ($("#builder-block") && !PB) $("#builder-block").hidden = true;
+  if ($("#builder") && PB) {
     var pb = $("#builder");
     var tick = function (group, list, icons) {
       return list.map(function (x, i) {
@@ -218,12 +219,12 @@
     if (msg) input.setAttribute("aria-describedby", r[1]); else input.removeAttribute("aria-describedby");
     return !msg;
   }
-  rules.forEach(function (r) {
+  if (form) rules.forEach(function (r) {
     var input = document.getElementById(r[0]);
     input.addEventListener("input", function () { if (input.closest(".field").classList.contains("bad")) check(r); });
     input.addEventListener("change", function () { if (input.closest(".field").classList.contains("bad")) check(r); });
   });
-  form.addEventListener("submit", function (e) {
+  if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
     var firstBad = null;
     rules.forEach(function (r) { if (!check(r) && !firstBad) firstBad = document.getElementById(r[0]); });

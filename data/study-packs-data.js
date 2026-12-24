@@ -1,6 +1,6 @@
 /* =========================================================
    AURA STUDIO — PAPERS & TUTES FOR TEACHERS
-   The price cards on the homepage come from this file.
+   The price cards on the Tute packs page come from this file.
 
    name     Card title
    about    One line under the title
@@ -78,8 +78,60 @@ window.STUDY_PACKS = [
     ],
     order: "Engineering Technology papers and tutes",
     poster: "papers-et"
+  },
+  {
+    name: "ICT",
+    about: "Information and Communication Technology. 25 model papers and 13 lesson-wise tutes.",
+    points: ["MCQ answer key with every paper and tute", "1,607 MCQ, 100 SEQ and 159 essays in the tutes", "Python, networking, databases, web and IoT", "Checked against the NIE syllabus", "Unicode Word files, fully editable"],
+    prices: [
+      { item: "One model paper", now: 650 },
+      { item: "All 25 papers", was: 16250, now: 15000 },
+      { item: "One lesson tute", now: 650 },
+      { item: "All 13 tutes", was: 8450, now: 7800 }
+    ],
+    order: "ICT papers and tutes",
+    poster: "papers-ict"
+  },
+  {
+    name: "Business Studies",
+    about: "A/L Commerce. 25 model papers and 18 lesson-wise tutes.",
+    points: ["Answer key with every paper and tute", "2025 A/L exam paper format", "Paper II with case studies and calculations", "Checked against the NIE syllabus", "Unicode Word files, fully editable"],
+    prices: [
+      { item: "One model paper", now: 650 },
+      { item: "All 25 papers", was: 16250, now: 15000 },
+      { item: "One lesson tute", now: 650 },
+      { item: "All 18 tutes", was: 11700, now: 10800 }
+    ],
+    order: "Business Studies papers and tutes",
+    poster: "papers-business-studies"
+  },
+  {
+    name: "Accounting",
+    about: "A/L Commerce. 25 model papers and 16 lesson-wise tutes.",
+    points: ["Answers with worked Paper II solutions", "1,253 MCQ, 352 short and 109 essays in the tutes", "Financial accounts, company accounts and costing", "Checked against the NIE syllabus", "Unicode Word files, fully editable"],
+    prices: [
+      { item: "One model paper", now: 650 },
+      { item: "All 25 papers", was: 16250, now: 15000 },
+      { item: "One lesson tute", now: 650 },
+      { item: "All 16 tutes", was: 10400, now: 9600 }
+    ],
+    order: "Accounting papers and tutes",
+    poster: "papers-accounting"
+  },
+  {
+    name: "Economics",
+    about: "A/L Commerce. 25 model papers and 12 lesson-wise tutes.",
+    points: ["Answer key with every paper and tute", "1,511 MCQ, 105 SEQ and 100 essays in the tutes", "Graphs, data tables and calculations", "Checked against the NIE syllabus", "Unicode Word files, fully editable"],
+    prices: [
+      { item: "One model paper", now: 650 },
+      { item: "All 25 papers", was: 16250, now: 15000 },
+      { item: "One lesson tute", now: 650 },
+      { item: "All 12 tutes", was: 7800, now: 7200 }
+    ],
+    order: "Economics papers and tutes",
+    poster: "papers-economics"
   }
 ];
 
-/* Videos shown in the "Reels we've made" row on the homepage (portfolio ids, up to 4) */
+/* Videos shown in the "Reels we've made" row on the Social media page (portfolio ids, up to 4) */
 window.HOME_REELS = ["reel-chemistry-2029-opening", "reel-aura-services", "reel-chemistry-2029-seminar", "reel-papers-prices"];

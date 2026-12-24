@@ -214,6 +214,19 @@ window.PORTFOLIO = [
     visible: true
   },
   {
+    id: "papers-ict",
+    title: "ICT papers poster",
+    categories: ["social", "education"],
+    size: "Social media post",
+    image: "images/portfolio/full/papers-ict.webp",
+    thumb: "images/portfolio/thumb/papers-ict.webp",
+    order: "ICT papers and tutes",
+    description: "25 ICT model papers and 13 lesson-wise tutes, with prices.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
     id: "reel-chemistry-2029-seminar",
     title: "A/L Chemistry 2029 seminar reel",
     categories: ["video", "education"],
@@ -290,6 +303,19 @@ window.PORTFOLIO = [
     visible: true
   },
   {
+    id: "papers-business-studies",
+    title: "Business Studies papers poster",
+    categories: ["social", "education"],
+    size: "Social media post",
+    image: "images/portfolio/full/papers-business-studies.webp",
+    thumb: "images/portfolio/thumb/papers-business-studies.webp",
+    order: "Business Studies papers and tutes",
+    description: "25 Business Studies model papers and 18 lesson-wise tutes, with prices.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
     id: "cover-thermodynamics",
     title: "Thermodynamics tute cover",
     categories: ["covers", "education"],
@@ -340,6 +366,19 @@ window.PORTFOLIO = [
     visible: true
   },
   {
+    id: "papers-accounting",
+    title: "Accounting papers poster",
+    categories: ["social", "education"],
+    size: "Social media post",
+    image: "images/portfolio/full/papers-accounting.webp",
+    thumb: "images/portfolio/thumb/papers-accounting.webp",
+    order: "Accounting papers and tutes",
+    description: "25 Accounting model papers and 16 lesson-wise tutes, with prices.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
     id: "cover-linear-momentum-sinhala",
     title: "Linear Momentum tute cover (Sinhala)",
     categories: ["covers", "education"],
@@ -372,6 +411,19 @@ window.PORTFOLIO = [
     image: "images/portfolio/full/new-year-2026-accounting.webp",
     thumb: "images/portfolio/thumb/new-year-2026-accounting.webp",
     description: "Gold-on-black New Year post for an accounting teacher, built around a cut-out portrait and 3D year numerals.",
+    year: "",
+    featured: false,
+    visible: true
+  },
+  {
+    id: "papers-economics",
+    title: "Economics papers poster",
+    categories: ["social", "education"],
+    size: "Social media post",
+    image: "images/portfolio/full/papers-economics.webp",
+    thumb: "images/portfolio/thumb/papers-economics.webp",
+    order: "Economics papers and tutes",
+    description: "25 Economics model papers and 12 lesson-wise tutes, with prices.",
     year: "",
     featured: false,
     visible: true

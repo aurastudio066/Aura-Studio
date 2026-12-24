@@ -102,7 +102,7 @@
 @media (min-width:700px){.cats li{flex-basis:42%}}
 @media (min-width:980px){
   .cats-scroll{overflow:visible}
-  .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+  .cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}
   .cats li:last-child{margin-right:0}
 }
 
@@ -132,6 +132,47 @@
   .pages{margin:0;padding:4px 0 12px;overflow:visible}
   .pages a{flex:1 1 0}
 }
+
+/* ---------- Papers & tutes for teachers ---------- */
+.packs{display:grid;gap:18px}
+.pack{display:flex;flex-direction:column;padding:24px;border:1.5px solid var(--rule);border-radius:14px}
+.pack h3{font-family:var(--f-display);font-weight:500;font-size:26px;line-height:1.2;margin:0 0 6px}
+.pack-about{margin:0 0 16px;color:var(--text-2)}
+.pack-points,.pack-prices{list-style:none;margin:0;padding:0}
+.pack-points{display:grid;gap:8px;margin-bottom:18px}
+.pack-points li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5}
+.pack-points svg{width:18px;height:18px;flex:none;margin-top:2px}
+.pack-prices{border-top:1px solid var(--rule);margin-bottom:18px}
+.pack-prices li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);line-height:1.4}
+.pack small{display:block;font-size:14px;color:var(--text-2)}
+.pack .pr{flex:none;text-align:right;white-space:nowrap}
+.pack .pr b{font-family:var(--f-display);font-weight:600;font-size:19px}
+.pack .pr s{font-size:14px;color:var(--text-2);margin-right:8px}
+.pack-bundle{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:16px 18px;border-radius:12px;background:var(--panel);margin-bottom:20px;line-height:1.4}
+.pack-bundle p{margin:0}
+.pack-bundle>p:first-child>b{font-weight:700}
+.pack-bundle .pr{margin-left:auto}
+.pack-bundle .pr b{font-size:28px;line-height:1.1}
+.pack-actions{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.pack-actions .btn{width:100%}
+@media (min-width:700px){.pack-actions .btn{width:auto}}
+@media (min-width:980px){.packs{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}.pack{grid-column:span 3}}
+@media (min-width:1100px){.pack:nth-child(-n+3){grid-column:span 2}}
+
+/* Reels row in the social media section */
+.reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gutter);scrollbar-width:none;margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) 8px}
+.reels::-webkit-scrollbar{display:none}
+.reel{flex:0 0 46%;scroll-snap-align:start;color:inherit;text-decoration:none}
+.reel-ph{position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--ink-tone)}
+.reel-ph img{width:100%;height:100%;object-fit:cover}
+.reel .t{display:block;font-family:var(--f-display);font-weight:500;font-size:16px;line-height:1.3;margin-top:10px}
+.reel .m{display:block;font-size:14px;color:var(--on-ink-2);margin-top:2px}
+.reel:hover .t{text-decoration:underline;text-underline-offset:4px}
+.play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(17,20,58,.82);color:#fff;display:grid;place-items:center}
+.play svg{width:26px;height:26px}
+.reels-all{margin:18px 0 48px}
+@media (min-width:700px){.reel{flex-basis:30%}}
+@media (min-width:980px){.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0;padding:0;overflow:visible}}
 
 /* ---------- 8. Social media management ---------- */
 .platforms{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}

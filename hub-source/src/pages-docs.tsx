@@ -50,7 +50,9 @@ let queue: Item[] = [], running = false, paint: () => void = () => {};          
 export const uploading = () => running;
 async function runQueue(o: { category: string; publish: string; drive: boolean }) {
   if (running) return; running = true; paint(); let lock: any; try { lock = await (navigator as any).wakeLock?.request('screen'); } catch { /* not available */ }
-  for (let it; (it = queue.find(x => x.state === 'waiting'));) try { await process(it, o, () => paint()); if ((it as Item).state === 'done') refresh('docs'); } catch (e) { it.state = 'failed'; it.note = it.cancel ? 'Stopped' : (e as Error).message; paint(); }
+  /* Four files side by side, but never more than about 120 MB in memory. */
+  let held = 0; const work = async () => { for (let it: Item | undefined; (it = queue.find(x => x.state === 'waiting'));) { if (held && held + it.file.size > 12e7) { await new Promise(r => setTimeout(r, 500)); continue; } const size = it.file.size; held += size; try { await process(it, o, () => paint()); if ((it as Item).state === 'done') refresh('docs'); } catch (e) { it.state = 'failed'; it.note = it.cancel ? 'Stopped' : (e as Error).message; paint(); } finally { held -= size; } } };
+  await Promise.all([work(), work(), work(), work()]);
   running = false; lock?.release?.(); paint(); refresh('docs', 'cats');
 }
 export function Upload({ me, reload, share, go }: { me: Me; reload: () => Promise<void>; share: (p: Preset) => void; go: (p: string) => void }) {

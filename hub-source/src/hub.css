@@ -187,3 +187,4 @@
 /* Printing gives an empty page. The page pictures are also removed from view by script. */
 .h-printing body{visibility:hidden}
 @media print{html,body{background:#fff!important}body *,body::before{display:none!important;visibility:hidden!important}}
+.h-secret{-webkit-text-security:disc}

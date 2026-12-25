@@ -9,11 +9,23 @@ Tested on 25 December 2026 with synthetic PDFs and invented customers, on the fi
 | Full system in a real browser (Chromium), Google Drive storage | 58 | 0 |
 | Original portfolio, 9 pages on computer and phone size | 18 | 0 |
 
-## Not tested yet: these need your accounts or devices
+## Checked on the live website, 25 December 2026
 
-1. **The real Google Apps Script.** The delivered `Code.gs` was run, but inside a stand-in for Google's services with a half-second delay added to each call. How fast Google really marks a page, and how many customers can read at once, can only be measured with your account.
-2. **The real Cloudflare deployment.** The backend ran on a stand-in for D1 that uses real SQLite and the same SQL. Processing time for a page was 2 to 3 ms here; the free limit is 10 ms.
-3. **Real iPhone Safari and real Android phones.** Phone sizes were simulated in Chromium. "Safari deletes the key" was simulated by deleting the key.
+One 3-page test PDF, the real Cloudflare Worker and the real Google Drive:
+
+- Upload finished in 7.3 seconds
+- A link for a customer with a Sinhala name was created and activated in one browser
+- The first page appeared about 5 seconds after opening, with the Sinhala name in the watermark
+- The same link in a second browser: Access Denied
+- After Revoke, the open document closed by itself within about 12 seconds
+
+Found and fixed: Chrome filled the saved admin email and password into the Google Drive form.
+
+## Not tested yet
+
+1. **Many customers reading at once.** Only one reader was tested on the live system.
+2. **Real iPhone Safari and real Android phones.** Phone sizes were simulated in Chromium. "Safari deletes the key" was simulated by deleting the key.
+3. **A large batch of large PDFs on the live system.** 35 files were tested only with the stand-in for Google.
 4. **A real WhatsApp link preview.** Tested by sending the same kinds of requests. None activated a link.
 5. **Publishing the new pages on GitHub Pages**, and many customers reading at the same moment.
 6. **Your own PDFs.** Old Sinhala fonts such as FM Abhaya should appear correctly when they are embedded in the PDF. Check a few with the preview before sharing.

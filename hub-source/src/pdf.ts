@@ -20,7 +20,8 @@ export async function drawPage(pdf: any, n: number, target = 1600): Promise<{ jp
   const p = await pdf.getPage(n), v = p.getViewport({ scale: 1 }), scale = Math.min(target / Math.min(v.width, v.height), target * 1.55 / Math.max(v.width, v.height)), view = p.getViewport({ scale });
   const canvas = document.createElement('canvas'); canvas.width = Math.max(40, Math.round(view.width)); canvas.height = Math.max(40, Math.round(view.height));
   const x = canvas.getContext('2d', { alpha: false })!; x.fillStyle = '#fff'; x.fillRect(0, 0, canvas.width, canvas.height);
-  await p.render({ canvas, canvasContext: x, viewport: view }).promise; p.cleanup();
+  /* "print" also draws while another browser tab is in front. The normal way stops until the owner comes back. */
+  await p.render({ canvas, canvasContext: x, viewport: view, intent: 'print' }).promise; p.cleanup();
   return { jpeg: await toJpeg(canvas), canvas };
 }
 export async function toJpeg(c: HTMLCanvasElement, q = 0.82): Promise<Uint8Array> {

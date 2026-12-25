@@ -1,0 +1,3 @@
+# For local development only. Copy to .dev.vars. Never upload .dev.vars to GitHub.
+APP_SECRET=change-me-to-a-long-random-text-of-40-characters
+SITE_URL=http://localhost:8080/Aura-Studio

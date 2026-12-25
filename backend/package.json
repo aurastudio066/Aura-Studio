@@ -1,0 +1,15 @@
+{
+  "name": "aura-document-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --no-warnings --test test/*.test.ts && node --no-warnings test/run-r2.mjs",
+    "local": "node --no-warnings test/local.ts",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": { "wrangler": "^4.45.0", "typescript": "^6.0.3", "@types/node": "^26.0.0" }
+}

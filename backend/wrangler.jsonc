@@ -1,0 +1,18 @@
+{
+  // Settings for the private backend. Nothing in this file is secret.
+  "name": "aura-document-hub",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  // The address of your website, without a slash at the end. Only this website may use the backend.
+  "vars": { "SITE_URL": "https://aurastudio066.github.io/Aura-Studio" },
+  // The database. Cloudflare creates it by itself on the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "aura-document-hub" }],
+  // Files are kept in your private Google Drive, so the free plan is enough.
+  // To use Cloudflare R2 instead (Workers Paid plan), remove the // from the next line BEFORE you upload documents.
+  // "r2_buckets": [{ "binding": "FILES", "bucket_name": "aura-document-hub-files" }],
+  // Every night at 2:30 in Sri Lanka
+  "triggers": { "crons": ["0 21 * * *"] },
+  "observability": { "enabled": true }
+  // The secret APP_SECRET is NOT written here. Add it in the Cloudflare dashboard.
+}

@@ -1,0 +1,2 @@
+# Keeps source code and guides off the public website. It does not change any page.
+exclude: [backend, hub-source, google-drive, guides, node_modules, vendor]

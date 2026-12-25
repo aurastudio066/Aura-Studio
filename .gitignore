@@ -1,0 +1,11 @@
+# Never upload these
+*.pdf
+.dev.vars
+.env
+.env.*
+!.env.example
+backend/.local/
+backend/.wrangler/
+aura-backup-*.json
+node_modules/
+.DS_Store

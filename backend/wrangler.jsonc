@@ -6,8 +6,8 @@
   "workers_dev": true,
   // The address of your website, without a slash at the end. Only this website may use the backend.
   "vars": { "SITE_URL": "https://aurastudio066.github.io/Aura-Studio" },
-  // The database. Cloudflare creates it by itself on the first deploy.
-  "d1_databases": [{ "binding": "DB", "database_name": "aura-document-hub" }],
+  // The database in the Aura Studio Cloudflare account. The ID is not a secret.
+  "d1_databases": [{ "binding": "DB", "database_name": "aura-document-hub", "database_id": "d3ea8e64-ff47-477e-9270-7dd08d7d5412" }],
   // Files are kept in your private Google Drive, so the free plan is enough.
   // To use Cloudflare R2 instead (Workers Paid plan), remove the // from the next line BEFORE you upload documents.
   // "r2_buckets": [{ "binding": "FILES", "bucket_name": "aura-document-hub-files" }],

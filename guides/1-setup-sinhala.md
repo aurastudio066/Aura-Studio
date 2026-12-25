@@ -45,6 +45,13 @@
 
 3. **Deploy** ඔබන්න.
 
+**GitHub සම්බන්ධ නොකර කරන ක්‍රමය:** Aura Studio account එකේ මේ විදියට හැදුවා.
+
+1. **Storage & databases → D1 → Create Database**, නම `aura-document-hub`.
+2. **Workers & Pages → Create → Start with Hello World**, නම `aura-document-hub`.
+3. Worker එකේ **Settings** එකේ: D1 binding එකක් (නම `DB`), variable එකක් (`SITE_URL` = `https://aurastudio066.github.io/Aura-Studio`), cron trigger එකක් (`0 21 * * *`).
+4. **Edit code** ඔබලා තියෙන code එක මකලා `backend/dist/worker.js` එකේ සම්පූර්ණ code එක paste කරලා **Deploy** ඔබන්න. Backend එක update කරද්දී කරන්නෙත් මේ පියවර 4 විතරයි.
+
 ## 4. APP_SECRET එක දාන්න
 
 1. Password manager එකකින් අකුරු 40ක random password එකක් හදලා save කරගන්න. මේක GitHub එකට දාන්න එපා. පසුව වෙනස් කරන්නත් එපා.

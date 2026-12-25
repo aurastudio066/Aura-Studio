@@ -42,6 +42,13 @@ There are three parts: your website (GitHub), the place for the PDFs (your Googl
 
 3. Press **Deploy**.
 
+**Without connecting GitHub:** the Aura Studio account was set up this way.
+
+1. **Storage & databases → D1 → Create Database**, named `aura-document-hub`.
+2. **Workers & Pages → Create → Start with Hello World**, named `aura-document-hub`.
+3. In the Worker's **Settings**, add a D1 binding (`DB`), a variable (`SITE_URL` = `https://aurastudio066.github.io/Aura-Studio`) and a cron trigger (`0 21 * * *`).
+4. Press **Edit code**, replace everything with the full text of `backend/dist/worker.js`, and press **Deploy**. To update the backend later, repeat only this step.
+
 ## 4. Add APP_SECRET
 
 1. Make a random password of 40 characters in a password manager. Never put it in GitHub, and do not change it later.

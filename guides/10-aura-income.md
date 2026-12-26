@@ -15,6 +15,8 @@ Address: `https://aurastudio066.github.io/Aura-Studio/income/`. Sign in with you
 6. **වියදම්:** **Expenses → Add expense**.
 7. **මාසික report:** **Report → Download Excel**.
 8. **පහුගිය මාස වල ආදායම:** **⋮ → Paste a list of income**. මාසයේ නම, ඊළඟට පේළියකට එක ගාණ බැගින්. ඉස්සරහට `-` දැම්මොත් වියදමක්. එකම ලැයිස්තුව දෙපාරක් දැම්මත් දෙපාරක් ගණන් වෙන්නේ නෑ.
+9. **Quotation (වැඩේට කලින් මිල):** **Bills → Quotations → New quotation**. හදලා **Send quotation**. Customer හා කිව්වම ඒක open කරලා **Customer agreed, make the bill** ඔබන්න. Quotation එක ආදායමට ගණන් වෙන්නේ නෑ.
+10. **මාසික bills:** **Bills → Monthly → New monthly bill**. වැඩේ, මිල, මාසේ දවස එක පාරක් දාන්න. ඒ දවස ආවම **Overview** එකේ උඩින්ම පේනවා: **Make bill** ඔබලා යවන්න, නැත්නම් **Skip**. ඉබේ කිසි දෙයක් යවන්නේ නෑ. හදපු bill එකක **Repeat every month** ඔබලත් පටන් ගන්න පුළුවන්.
 
 Backup එකට මේවාත් අයිතියි: admin එකේ **Storage Management → Download backup**.
 
@@ -27,5 +29,6 @@ Icon එකක් විතරක් ඇති: `/admin/` එකේ **Secure PDF
 - Income is counted on the day the money is received, not on the day of the bill.
 - Payments recorded on the admin **Payments** page are also counted, under "Tutes and PDF packs".
 - A cancelled bill, and any money recorded on it, is not counted. It can be brought back.
-- Bill numbers are never used twice.
+- Bill and quotation numbers are never used twice.
+- A quotation becomes a bill only once, and each month of a monthly bill gives one bill, also when the button is pressed on two devices.
 - After changing `backend/src`, build the single file again and paste `backend/dist/worker.js` in the Cloudflare editor.

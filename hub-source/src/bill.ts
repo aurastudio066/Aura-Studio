@@ -1,7 +1,10 @@
 /* Draws a bill as a picture (JPG) and as a PDF. Everything happens in this browser. */
 import { date } from './ui.tsx';
 
-export interface Bill { id: string; number: string; name: string; whatsapp: string; kind: string; items: string; discount: number; total: number; issued_at: number; due_at: number | null; note: string; void: number; paid: number }
+export interface Bill { id: string; number: string; name: string; whatsapp: string; kind: string; items: string; discount: number; total: number; issued_at: number; due_at: number | null; note: string; void: number; paid: number; quote?: { until: number | null } }
+export interface Quote { id: string; number: string; name: string; whatsapp: string; kind: string; items: string; discount: number; total: number; issued_at: number; valid_until: number | null; note: string; status: 'open' | 'accepted' | 'declined'; bill_id: string | null }
+/* A quotation is drawn like a bill, without a seal, payments or bank details. */
+export const asBill = (q: Quote): Bill => ({ ...q, due_at: null, void: 0, paid: 0, quote: { until: q.valid_until } });
 export interface Pay { id: string; bill_id: string; amount: number; method: string; paid_at: number }
 export interface Setup { rates?: Partial<Record<Lang, number>>; name: string; line: string; phone: string; email: string; bank: string; footer: string }
 /* Typing is counted in pages for each language. The line on the bill is "Sinhala typing" or "Sinhala typing, Chemistry paper". */
@@ -14,8 +17,8 @@ export const itemsOf = (b: Bill): Item[] => { try { return JSON.parse(b.items); 
 export const rs = (n: number) => 'Rs. ' + n.toLocaleString('en');
 export const balance = (b: Bill) => b.void ? 0 : b.total - b.paid;
 /* What the seal says */
-export const seal = (b: Bill): string => b.void ? '' : settled(b) ? 'PAID' : b.paid ? 'PART PAID' : 'NOT PAID';
-export const settled = (b: Bill) => !b.void && b.total <= b.paid;
+export const seal = (b: Bill): string => b.void || b.quote ? '' : settled(b) ? 'PAID' : b.paid ? 'PART PAID' : 'NOT PAID';
+export const settled = (b: Bill) => !b.void && !b.quote && b.total <= b.paid;
 
 const SI = '"Noto Sans Sinhala","Noto Sans Tamil","Iskoola Pota","Nirmala UI",sans-serif', HEAD = `Jost,${SI}`, BODY = `Manrope,${SI}`;
 const INK = '#10002B', SOFT = '#5C4A73', RULE = '#D9C8EA', DEEP = '#5A189A', W = 1240, M = 90, R = W - M;
@@ -55,11 +58,11 @@ export async function drawBill(b: Bill, pays: Pay[], s: Setup): Promise<HTMLCanv
 
     /* Heading */
     let y = 92; if (pic) x.drawImage(pic, M - 12, y - 12, 118 * pic.width / pic.height, 118); else { font(600, 48, HEAD); put(s.name, M, y + 60); }
-    font(600, 66, HEAD); put(settled(b) ? 'Receipt' : 'Invoice', R, y + 52, INK, 'right'); font(500, 30); put(b.number, R, y + 98, SOFT, 'right');
+    font(600, 66, HEAD); put(b.quote ? 'Quotation' : settled(b) ? 'Receipt' : 'Invoice', R, y + 52, INK, 'right'); font(500, 30); put(b.number, R, y + 98, SOFT, 'right');
     y += 158; rule(y); y += 54;
 
     /* Who and when */
-    font(500, 26); put('Bill to', M, y, SOFT); const facts: [string, string][] = [['Date', date(b.issued_at)], ...(b.due_at && balance(b) > 0 ? [['Pay before', date(b.due_at)] as [string, string]] : [])]; let fy = y;
+    font(500, 26); put(b.quote ? 'Prepared for' : 'Bill to', M, y, SOFT); const facts: [string, string][] = [['Date', date(b.issued_at)], ...(b.quote?.until ? [['Valid until', date(b.quote.until)] as [string, string]] : []), ...(b.due_at && balance(b) > 0 ? [['Pay before', date(b.due_at)] as [string, string]] : [])]; let fy = y;
     for (const [k, v] of facts) { font(500, 26); put(k, 760, fy, SOFT); font(700, 28); put(v, R, fy, INK, 'right'); fy += 44; }
     font(700, 36); let ny = y + 48; for (const l of wrap(b.name, 600)) { put(l, M, ny); ny += 46; } if (b.whatsapp) { font(500, 26); put('+' + b.whatsapp, M, ny - 4, SOFT); ny += 38; }
     y = Math.max(ny, fy) + 26;
@@ -72,14 +75,14 @@ export async function drawBill(b: Bill, pays: Pay[], s: Setup): Promise<HTMLCanv
     /* Sums */
     const top = y;
     const sum = (k: string, v: string, strong = false) => { font(strong ? 700 : 500, strong ? 32 : 28); put(k, 700, y, strong ? INK : SOFT); put(v, R - 24, y, INK, 'right'); y += strong ? 54 : 46; };
-    if (b.discount) { sum('Subtotal', (b.total + b.discount).toLocaleString('en')); sum('Discount', '-' + b.discount.toLocaleString('en')); } sum('Total', rs(b.total), true); if (b.paid && !settled(b)) sum('Paid', rs(b.paid));
+    if (b.discount) { sum('Subtotal', (b.total + b.discount).toLocaleString('en')); sum('Discount', '-' + b.discount.toLocaleString('en')); } if (!b.quote) sum('Total', rs(b.total), true); if (b.paid && !settled(b)) sum('Paid', rs(b.paid));
     x.fillStyle = b.void ? SOFT : settled(b) ? '#14693C' : DEEP; x.beginPath(); x.roundRect(660, y - 20, R - 660, 92, 14); x.fill(); font(600, 34, HEAD);
-    if (b.void) put('Cancelled', (660 + R) / 2, y + 38, '#fff', 'center'); else if (settled(b)) put('Paid in full', (660 + R) / 2, y + 38, '#fff', 'center'); else { put('To pay', 692, y + 38, '#fff'); put(rs(balance(b)), R - 28, y + 38, '#fff', 'right'); } const after = Math.max(y + 72, b.void ? 0 : top + (settled(b) ? 296 : 262));
+    if (b.void) put('Cancelled', (660 + R) / 2, y + 38, '#fff', 'center'); else if (settled(b)) put('Paid in full', (660 + R) / 2, y + 38, '#fff', 'center'); else { put(b.quote ? 'Total price' : 'To pay', 692, y + 38, '#fff'); put(rs(balance(b)), R - 28, y + 38, '#fff', 'right'); } const after = Math.max(y + 72, b.void || b.quote ? 0 : top + (settled(b) ? 296 : 262));
 
     /* Payments, bank and note, on the left where there is room */
-    let py = after - (b.void ? 0 : 150); py = Math.max(py, after + 60);
+    let py = after - (b.void || b.quote ? 0 : 150); py = Math.max(py, after + 60);
     if (pays.length) { font(700, 27); put('Payments received', M, py); py += 42; font(500, 27); for (const p of pays) { put(`${date(p.paid_at)}${p.method ? ', ' + p.method : ''}`, M, py, SOFT); put(rs(p.amount), 660, py, INK, 'right'); py += 40; } py += 26; }
-    if (s.bank && balance(b) > 0) { font(500, 27); const l = wrap(s.bank, R - M - 60), h = 74 + l.length * 40; x.fillStyle = '#F6EEFF'; x.beginPath(); x.roundRect(M, py - 26, R - M, h, 14); x.fill(); font(700, 27); put('Pay to', M + 30, py + 18); font(500, 27); let by = py + 60; for (const t of l) { put(t, M + 30, by); by += 40; } py += h + 22; }
+    if (s.bank && !b.quote && balance(b) > 0) { font(500, 27); const l = wrap(s.bank, R - M - 60), h = 74 + l.length * 40; x.fillStyle = '#F6EEFF'; x.beginPath(); x.roundRect(M, py - 26, R - M, h, 14); x.fill(); font(700, 27); put('Pay to', M + 30, py + 18); font(500, 27); let by = py + 60; for (const t of l) { put(t, M + 30, by); by += 40; } py += h + 22; }
     if (b.note) { font(500, 27); for (const t of wrap(b.note, R - M)) { put(t, M, py + 6, SOFT); py += 40; } py += 16; }
 
     /* The seal, like a rubber stamp on paper, in the empty space beside the sums */
@@ -109,4 +112,5 @@ export async function billPdf(jpg: Blob, w: number, h: number): Promise<Blob> {
   const x = n; add(`xref\n0 6\n0000000000 65535 f \n${at.map(a => String(a).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF\n`); return new Blob(parts as BlobPart[], { type: 'application/pdf' });
 }
 /* "files": a sample goes with the bill, the original goes with the receipt */
-export const billText = (b: Bill, s: Setup, files = 0) => [`Hello ${b.name},`, '', settled(b) ? `Thank you. We received your payment for ${b.number}. Here is your receipt${files ? ' and your original document' : ''}.` : files ? `Here is your sample, with the invoice ${b.number}. We send the full original after the payment.` : `Here is your invoice ${b.number} from ${s.name}.`, `Total: ${rs(b.total)}`, ...(settled(b) ? [] : [...(b.paid ? [`Paid: ${rs(b.paid)}`] : []), `To pay: ${rs(balance(b))}`, ...(b.due_at ? [`Pay before: ${date(b.due_at)}`] : []), ...(s.bank ? ['', s.bank] : [])]), '', s.footer || s.name].join('\n');
+export const quoteText = (b: Bill, s: Setup) => [`Hello ${b.name},`, '', `Here is the price for your work, quotation ${b.number} from ${s.name}.`, `Total price: ${rs(b.total)}`, ...(b.quote?.until ? [`Valid until: ${date(b.quote.until)}`] : []), '', 'Reply to this message if you agree, and we start the work.', '', s.footer || s.name].join('\n');
+export const billText = (b: Bill, s: Setup, files = 0) => b.quote ? quoteText(b, s) : [`Hello ${b.name},`, '', settled(b) ? `Thank you. We received your payment for ${b.number}. Here is your receipt${files ? ' and your original document' : ''}.` : files ? `Here is your sample, with the invoice ${b.number}. We send the full original after the payment.` : `Here is your invoice ${b.number} from ${s.name}.`, `Total: ${rs(b.total)}`, ...(settled(b) ? [] : [...(b.paid ? [`Paid: ${rs(b.paid)}`] : []), `To pay: ${rs(balance(b))}`, ...(b.due_at ? [`Pay before: ${date(b.due_at)}`] : []), ...(s.bank ? ['', s.bank] : [])]), '', s.footer || s.name].join('\n');

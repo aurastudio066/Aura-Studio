@@ -24,6 +24,25 @@ function lines(v: unknown): { list: { d: string; q: number; p: number }[]; sum: 
   if (sum > MAX) throw bad('The total is too large.'); return { list, sum };
 }
 
+/* The part that bills, quotations and monthly bills have in common */
+function work(c: Call) {
+  const d = c.data, { list, sum } = lines(d.items), discount = int(d.discount ?? 0, 0, MAX, 'Discount'), total = sum - discount; if (total < 0) throw bad('The discount is larger than the total.');
+  return { name: str(d.name, 120, 'Customer name', 1), wa: phone(d.whatsapp), kind: pick(d.kind, KINDS, 'Kind of work'), items: JSON.stringify(list), discount, total, note: str(d.note, 500, 'Note') };
+}
+const nextNo = async (c: Call, key: string, head: string) => head + String((await c.env.DB.prepare('INSERT INTO counters VALUES(?,1) ON CONFLICT(name) DO UPDATE SET value=value+1 RETURNING value').bind(key).first<{ value: number }>())!.value).padStart(4, '0');
+/* A bill made from a quotation or a monthly bill. Its id is fixed, so pressing twice, or on two devices, gives one bill. "also" runs in the same step. */
+async function billFrom(c: Call, a: Admin, x: string, s: any, items: string, issued: number, due: number | null, also: any[]) {
+  const db = c.env.DB, there = () => db.prepare('SELECT 1 x FROM bills WHERE id=?').bind(x).first();
+  if (await there()) { await db.batch(also); return oneBill(c, x); }
+  const number = await nextNo(c, 'bill', 'INV-');
+  try { await db.batch([db.prepare('INSERT INTO bills(id,number,name,whatsapp,kind,items,discount,total,issued_at,due_at,note,void,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,0,?)').bind(x, number, s.name, s.whatsapp, s.kind, items, s.discount, s.total, issued, due, s.note, c.now), ...also, log(c, a, 'bill_added', `${number}, ${s.name}, Rs. ${s.total}`)]); } catch (e) { if (!await there()) throw e; }
+  return oneBill(c, x);
+}
+const NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const ym = (v: unknown) => { const s = str(v, 7, 'Month', 7); if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(s)) throw bad('Month is not valid.'); return s; };
+const after = (m: string) => { const y = +m.slice(0, 4), n = +m.slice(5); return n === 12 ? `${y + 1}-01` : `${y}-${String(n + 1).padStart(2, '0')}`; };
+async function one(c: Call, table: 'quotes' | 'monthly') { const r = await c.env.DB.prepare(`SELECT * FROM ${table} WHERE id=?`).bind(id(c.data.id)).first<any>(); if (!r) throw new HttpError(404, 'not_found', table === 'quotes' ? 'This quotation was not found.' : 'This monthly bill was not found.'); return r; }
+
 export const money: Record<string, Op> = {
   /* Everything for one period, together with every bill that is not fully paid yet. */
   async 'money.list'(c) {
@@ -32,11 +51,12 @@ export const money: Record<string, Op> = {
     const r = await db.batch([db.prepare(`SELECT b.*,${PAID} paid FROM bills b WHERE b.id IN (${some}) ORDER BY b.issued_at DESC,b.number DESC`).bind(f, t), db.prepare(`SELECT * FROM bill_payments WHERE bill_id IN (${some}) ORDER BY paid_at,rowid`).bind(f, t),
       db.prepare('SELECT * FROM expenses WHERE spent_at>=? AND spent_at<? ORDER BY spent_at DESC,id').bind(f, t), db.prepare('SELECT p.id,p.amount,p.method,p.note,p.paid_at,c.name FROM payments p JOIN customers c ON c.id=p.customer_id WHERE p.paid_at>=? AND p.paid_at<? ORDER BY p.paid_at').bind(f, t),
       db.prepare('SELECT MIN(t) t FROM (SELECT MIN(issued_at) t FROM bills UNION ALL SELECT MIN(paid_at) FROM bill_payments UNION ALL SELECT MIN(spent_at) FROM expenses UNION ALL SELECT MIN(paid_at) FROM payments UNION ALL SELECT MIN(received_at) FROM other_income)'),
-      db.prepare('SELECT * FROM other_income WHERE received_at>=? AND received_at<? ORDER BY received_at DESC,id').bind(f, t)]);
-    return { bills: r[0].results, payments: r[1].results, expenses: r[2].results, hub: r[3].results, first: (r[4].results[0] as any).t, other: r[5].results, setup: await setup(c) };
+      db.prepare('SELECT * FROM other_income WHERE received_at>=? AND received_at<? ORDER BY received_at DESC,id').bind(f, t),
+      db.prepare("SELECT * FROM quotes ORDER BY status='open' DESC,issued_at DESC,number DESC LIMIT 500"), db.prepare('SELECT * FROM monthly ORDER BY active DESC,next_month,day,name')]);
+    return { bills: r[0].results, payments: r[1].results, expenses: r[2].results, hub: r[3].results, first: (r[4].results[0] as any).t, other: r[5].results, quotes: r[6].results, monthly: r[7].results, setup: await setup(c) };
   },
   async 'money.bill'(c) { return oneBill(c, id(c.data.id)); },
-  async 'money.people'(c) { return { people: (await c.env.DB.prepare("SELECT name,MAX(whatsapp) whatsapp FROM (SELECT name,whatsapp FROM customers UNION ALL SELECT name,whatsapp FROM bills) GROUP BY name ORDER BY name LIMIT 2000").all()).results }; },
+  async 'money.people'(c) { return { people: (await c.env.DB.prepare("SELECT name,MAX(whatsapp) whatsapp FROM (SELECT name,whatsapp FROM customers UNION ALL SELECT name,whatsapp FROM bills UNION ALL SELECT name,whatsapp FROM quotes UNION ALL SELECT name,whatsapp FROM monthly) GROUP BY name ORDER BY name LIMIT 2000").all()).results }; },
 
   /* The browser chooses the number "key" for a new bill. If the answer got lost and it asks again, no second bill is made. */
   async 'money.bill.save'(c, a) {
@@ -55,6 +75,41 @@ export const money: Record<string, Op> = {
       ...(paid ? [db.prepare('INSERT INTO bill_payments VALUES(?,?,?,?,?)').bind(x + '-1', x, paid, method, Math.min(issued, c.now))] : []), log(c, a, 'bill_added', `${number}, ${name}, Rs. ${total}`)]);
     return oneBill(c, x);
   },
+  /* Quotations. They are never counted as income. */
+  async 'money.quote.save'(c, a) {
+    const d = c.data, db = c.env.DB, x = id(d.id ?? d.key), w = work(c), issued = when(d.issuedAt, c, 'Date'), valid = d.validUntil == null ? null : when(d.validUntil, c, 'Last day of the price'), get = () => db.prepare('SELECT * FROM quotes WHERE id=?').bind(x).first<any>();
+    if (d.id) {
+      const r = await db.prepare("UPDATE quotes SET name=?2,whatsapp=?3,kind=?4,items=?5,discount=?6,total=?7,issued_at=?8,valid_until=?9,note=?10 WHERE id=?1 AND status<>'accepted' RETURNING *").bind(x, w.name, w.wa, w.kind, w.items, w.discount, w.total, issued, valid, w.note).first<any>();
+      if (!r) throw bad('This quotation has a bill already. Change the bill.'); await log(c, a, 'quote_edited', `${r.number}, ${w.name}, Rs. ${w.total}`).run(); return { quote: r };
+    }
+    const old = await get(); if (old) return { quote: old }; const number = await nextNo(c, 'quote', 'QUO-');
+    await db.batch([db.prepare("INSERT INTO quotes VALUES(?,?,?,?,?,?,?,?,?,?,?,'open',NULL,?)").bind(x, number, w.name, w.wa, w.kind, w.items, w.discount, w.total, issued, valid, w.note, c.now), log(c, a, 'quote_added', `${number}, ${w.name}, Rs. ${w.total}`)]); return { quote: await get() };
+  },
+  async 'money.quote.status'(c, a) {
+    const s = pick(c.data.status, ['open', 'declined'] as const, 'Status'), q = await one(c, 'quotes'), r = await c.env.DB.prepare("UPDATE quotes SET status=? WHERE id=? AND status<>'accepted' RETURNING *").bind(s, q.id).first<any>(); if (!r) throw bad('This quotation has a bill already.');
+    await log(c, a, s === 'open' ? 'quote_reopened' : 'quote_declined', q.number).run(); return { quote: r };
+  },
+  async 'money.quote.bill'(c, a) {
+    const q = await one(c, 'quotes'), x = 'quo-' + q.id;
+    return billFrom(c, a, x, q, q.items, c.now, null, [c.env.DB.prepare("UPDATE quotes SET status='accepted',bill_id=? WHERE id=?").bind(x, q.id)]);
+  },
+  async 'money.quote.delete'(c, a) { const q = await one(c, 'quotes'); await c.env.DB.batch([c.env.DB.prepare('DELETE FROM quotes WHERE id=?').bind(q.id), log(c, a, 'quote_deleted', `${q.number}, ${q.name}`)]); return {}; },
+
+  /* Bills that come again every month. Nothing is made or sent by itself: the owner presses the button. */
+  async 'money.monthly.save'(c, a) {
+    const d = c.data, w = work(c), dd = int(d.day, 1, 31, 'Day of the month'), days = int(d.dueDays ?? 0, 0, 60, 'Days to pay'), next = ym(d.next), on = d.active === false ? 0 : 1;
+    await c.env.DB.batch([c.env.DB.prepare('INSERT INTO monthly VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13) ON CONFLICT(id) DO UPDATE SET name=?2,whatsapp=?3,kind=?4,items=?5,discount=?6,total=?7,day=?8,due_days=?9,note=?10,active=?11,next_month=?12').bind(id(d.id), w.name, w.wa, w.kind, w.items, w.discount, w.total, dd, days, w.note, on, next, c.now), log(c, a, 'monthly_saved', `${w.name}, Rs. ${w.total}`)]); return {};
+  },
+  async 'money.monthly.bill'(c, a) {
+    const m = await one(c, 'monthly'), month = ym(c.data.month), x = `mon-${month}-${m.id}`, y = +month.slice(0, 4), n = +month.slice(5), db = c.env.DB;
+    if (m.next_month !== month) { if (await db.prepare('SELECT 1 x FROM bills WHERE id=?').bind(x).first()) return oneBill(c, x); throw bad('This list has changed. Open the page again.'); }
+    const planned = Date.UTC(y, n - 1, Math.min(m.day, new Date(Date.UTC(y, n, 0)).getUTCDate()), 6, 30), items = JSON.stringify(JSON.parse(m.items).map((i: any) => ({ ...i, d: `${i.d.slice(0, 180)}, ${NAMES[n - 1]} ${y}` })));   // 6:30 UTC is noon in Sri Lanka
+    return billFrom(c, a, x, m, items, Math.min(planned, c.now), m.due_days ? c.now + m.due_days * DAY : null, [db.prepare('UPDATE monthly SET next_month=? WHERE id=? AND next_month=?').bind(after(month), m.id, month)]);
+  },
+  async 'money.monthly.skip'(c, a) {
+    const m = await one(c, 'monthly'), month = ym(c.data.month), r = await c.env.DB.prepare('UPDATE monthly SET next_month=? WHERE id=? AND next_month=?').bind(after(month), m.id, month).run(); if (r.meta.changes) await log(c, a, 'monthly_skipped', `${m.name}, ${month}`).run(); return {};
+  },
+  async 'money.monthly.delete'(c, a) { const m = await one(c, 'monthly'); await c.env.DB.batch([c.env.DB.prepare('DELETE FROM monthly WHERE id=?').bind(m.id), log(c, a, 'monthly_deleted', m.name)]); return {}; },
   async 'money.bill.void'(c, a) {
     const v = c.data.void === true ? 1 : 0, r = await c.env.DB.prepare('UPDATE bills SET void=? WHERE id=? RETURNING number').bind(v, id(c.data.id)).first<{ number: string }>(); if (!r) throw new HttpError(404, 'not_found', 'This bill was not found.');
     await log(c, a, v ? 'bill_cancelled' : 'bill_restored', r.number).run(); return oneBill(c, c.data.id);

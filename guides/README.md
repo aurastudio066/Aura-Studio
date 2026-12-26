@@ -11,5 +11,6 @@ Start here / මෙතනින් පටන් ගන්න:
 7. [Costs](7-costs.md)
 8. [Testing report](8-testing-report.md)
 9. [Technical notes](9-technical-notes.md)
+10. [Aura Income: bills, payments and expenses](10-aura-income.md)
 
 Your original `GUIDE.md` still explains the portfolio pages.

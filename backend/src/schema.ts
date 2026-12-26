@@ -56,10 +56,20 @@ CREATE TABLE drive_files (key TEXT PRIMARY KEY, file_id TEXT NOT NULL, size INTE
 CREATE TABLE thumbs (version_id TEXT PRIMARY KEY, data TEXT NOT NULL) WITHOUT ROWID;
 INSERT INTO counters VALUES('customer',0);
 `;
-export const MIGRATIONS: string[] = [V1, V2];
+/* Aura Income. Amounts are whole rupees. "items" is a list of {d: description, q: quantity, p: price}. */
+const V3 = `
+CREATE TABLE bills (id TEXT PRIMARY KEY, number TEXT NOT NULL UNIQUE, name TEXT NOT NULL, whatsapp TEXT NOT NULL DEFAULT '', kind TEXT NOT NULL, items TEXT NOT NULL, discount INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL, issued_at INTEGER NOT NULL, due_at INTEGER, note TEXT NOT NULL DEFAULT '', void INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);
+CREATE INDEX bills_issued ON bills(issued_at);
+CREATE TABLE bill_payments (id TEXT PRIMARY KEY, bill_id TEXT NOT NULL REFERENCES bills(id) ON DELETE CASCADE, amount INTEGER NOT NULL, method TEXT NOT NULL DEFAULT '', paid_at INTEGER NOT NULL);
+CREATE INDEX bill_payments_bill ON bill_payments(bill_id);
+CREATE INDEX bill_payments_at ON bill_payments(paid_at);
+CREATE TABLE expenses (id TEXT PRIMARY KEY, amount INTEGER NOT NULL, category TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', spent_at INTEGER NOT NULL);
+CREATE INDEX expenses_at ON expenses(spent_at);
+`;
+export const MIGRATIONS: string[] = [V1, V2, V3];
 /* The same rule as the link_access view, for one document. It reads only a few rows, which matters because
    it runs for every page. Change both together; the tests check both. */
 export const CAN_READ = (link: string, doc: string) => `(EXISTS(SELECT 1 FROM documents cd WHERE cd.id=${doc} AND cd.status='active' AND cd.version_id IS NOT NULL) AND NOT EXISTS(SELECT 1 FROM link_excluded ce WHERE ce.link_id=${link} AND ce.document_id=${doc})
  AND (EXISTS(SELECT 1 FROM link_documents cl WHERE cl.link_id=${link} AND cl.document_id=${doc}) OR EXISTS(SELECT 1 FROM link_packages cp JOIN packages ck ON ck.id=cp.package_id JOIN package_documents cx ON cx.package_id=ck.id AND cx.document_id=${doc} WHERE cp.link_id=${link} AND ck.status='active' AND (ck.expires_at IS NULL OR ck.expires_at > CAST(unixepoch('subsec')*1000 AS INTEGER)))))`;
 /* Parents before children: the order used by backup and restore. */
-export const BACKUP_TABLES = ['settings', 'counters', 'strips', 'categories', 'documents', 'document_versions', 'document_pages', 'drive_files', 'thumbs', 'packages', 'package_documents', 'customers', 'links', 'link_packages', 'link_documents', 'link_excluded', 'devices', 'views', 'progress', 'bookmarks', 'payments', 'usage', 'activity'];
+export const BACKUP_TABLES = ['settings', 'counters', 'strips', 'categories', 'documents', 'document_versions', 'document_pages', 'drive_files', 'thumbs', 'packages', 'package_documents', 'customers', 'links', 'link_packages', 'link_documents', 'link_excluded', 'devices', 'views', 'progress', 'bookmarks', 'payments', 'bills', 'bill_payments', 'expenses', 'usage', 'activity'];

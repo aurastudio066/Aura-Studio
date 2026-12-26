@@ -1,10 +1,12 @@
 /* AURA STUDIO document hub: the private backend (Cloudflare Worker).
    Nothing in storage is public. This file decides which call goes where and adds the security headers. */
-import { adminGuard, clean, open_ops, ops } from './admin.ts';
+import { adminGuard, clean, open_ops, ops as adminOps } from './admin.ts';
+import { money } from './money.ts';
 import { HttpError, migrate, readCall, settings } from './core.ts';
 import * as reader from './reader.ts';
 import type { Ctx, Env } from './types.ts';
 
+const ops = { ...adminOps, ...money };
 const customer: Record<string, (c: any) => Promise<unknown>> = {
   welcome: reader.welcome, activate: reader.activate, session: reader.startSession, rekey: reader.rekey,
   library: reader.library, open: reader.openDoc, page: reader.page, thumb: reader.thumb, thumbs: reader.thumbs, beat: reader.beat, ping: reader.ping, mark: reader.mark, report: reader.report,

@@ -1,4 +1,4 @@
-/* Builds the admin dashboard and the document library into ../secure, ../admin and ../view.
+/* Builds the admin dashboard and the document library into ../secure, ../admin, ../view and ../income.
    Run: npm install, then npm run build. The portfolio pages are never touched. */
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 const here = import.meta.dirname, out = join(here, '../secure'), pdf = dirname(createRequire(import.meta.url).resolve('pdfjs-dist/package.json'));
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'pdfjs'), { recursive: true });
 const o = { bundle: true, minify: true, format: 'esm', target: ['es2022', 'safari16.4'], jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'none', logLevel: 'warning' };
-await build({ ...o, entryPoints: { admin: join(here, 'src/admin.tsx'), view: join(here, 'src/view.tsx') }, outdir: out });
+await build({ ...o, entryPoints: { admin: join(here, 'src/admin.tsx'), view: join(here, 'src/view.tsx'), income: join(here, 'src/income.tsx') }, outdir: out });
 await build({ ...o, entryPoints: { hub: join(here, 'src/hub.css') }, outdir: out });
 /* The script that the owner pastes into Google Apps Script */
 await build({ ...o, minify: false, minifySyntax: true, target: 'es2020', format: 'iife', globalName: 'Hub', entryPoints: { Code: join(here, '../backend/drive/main.ts') }, outdir: join(here, '../google-drive'), outExtension: { '.js': '.gs' },
@@ -17,9 +17,11 @@ await build({ ...o, minify: false, minifySyntax: true, target: 'es2020', format:
 for (const f of ['cmaps', 'standard_fonts', 'iccs']) cpSync(join(pdf, f), join(out, 'pdfjs', f), { recursive: true });
 mkdirSync(join(out, 'pdfjs/wasm')); for (const f of ['jbig2.wasm', 'openjpeg.wasm', 'qcms_bg.wasm', 'jbig2_nowasm_fallback.js', 'openjpeg_nowasm_fallback.js', 'LICENSE_JBIG2', 'LICENSE_OPENJPEG', 'LICENSE_QCMS']) cpSync(join(pdf, 'wasm', f), join(out, 'pdfjs/wasm', f));
 cpSync(join(pdf, 'legacy/build/pdf.worker.min.mjs'), join(out, 'pdfjs/pdf.worker.min.mjs')); cpSync(join(pdf, 'LICENSE'), join(out, 'pdfjs/LICENSE'));
-for (const [page, title, js] of [['admin', 'Aura Studio admin', 'admin'], ['view', 'Private documents | Aura Studio', 'view']]) {
+for (const [page, title, js] of [['admin', 'Aura Studio admin', 'admin'], ['view', 'Private documents | Aura Studio', 'view'], ['income', 'Aura Income', 'income']]) {
   const v = f => f + '?v=' + createHash('sha256').update(readFileSync(join(out, f))).digest('hex').slice(0, 10);
   mkdirSync(join(here, '..', page), { recursive: true });
-  writeFileSync(join(here, '..', page, 'index.html'), readFileSync(join(here, 'src/page.html'), 'utf8').replaceAll('%TITLE%', title).replaceAll('%JS%', v(js + '.js')).replaceAll('%CSS%', v('hub.css')).replaceAll('%WASM%', page === 'admin' ? " 'wasm-unsafe-eval'" : ''));
+  writeFileSync(join(here, '..', page, 'index.html'), readFileSync(join(here, 'src/page.html'), 'utf8').replaceAll('%TITLE%', title).replaceAll('%APP%', page === 'income' ? '<link rel="manifest" href="manifest.webmanifest">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Aura Income">\n' : '').replaceAll('%JS%', v(js + '.js')).replaceAll('%CSS%', v('hub.css')).replaceAll('%WASM%', page === 'admin' ? " 'wasm-unsafe-eval'" : ''));
 }
-console.log('Built admin/, view/ and secure/');
+/* Lets Chrome, Edge and phones install Aura Income as an app */
+writeFileSync(join(here, '../income/manifest.webmanifest'), JSON.stringify({ name: 'Aura Income', short_name: 'Aura Income', description: 'Bills, payments and expenses of Aura Studio', id: './', start_url: './', scope: './', display: 'standalone', background_color: '#10002B', theme_color: '#10002B', icons: [['192'], ['512']].map(([s]) => ({ src: `../images/logo/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })) }, null, 2) + '\n');
+console.log('Built admin/, view/, income/ and secure/');

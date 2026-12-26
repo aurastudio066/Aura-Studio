@@ -188,6 +188,25 @@ test('Tokens are never stored in plain text', async () => {
   const l = await link({ documents: [docs[0]] }), row = JSON.stringify(env.DB.raw.prepare('SELECT * FROM links WHERE id=?').get(l.link.id)); assert.equal(Buffer.from(l.token, 'base64url').length, 32); assert.ok(!row.includes(l.token));
   assert.equal((env.DB.raw.prepare("SELECT COUNT(*) n FROM activity WHERE detail LIKE '%'||?||'%'").get(l.token) as any).n, 0);
 });
+test('Aura Income: bills, part payments, no double entries, expenses', async () => {
+  const day = 864e5, now = Date.now(), key = 'bill-key-0001', B = { key, name: 'නිමල් Perera', whatsapp: '077 123 4567', kind: 'design', items: [{ d: 'Logo', q: 1, p: 5000 }, { d: 'Post', q: 3, p: 750 }], discount: 250, issuedAt: now - day, dueAt: now + 7 * day, note: '', paid: 2000, method: 'Cash' };
+  const list = async (from = now - 30 * day, to = now + day) => ok(await a.call('/admin/money.list', { from, to }));
+  const r = ok(await a.call('/admin/money.bill.save', B)); assert.equal(r.bill.number, 'INV-0001'); assert.equal(r.bill.total, 7000); assert.equal(r.bill.paid, 2000); assert.equal(r.bill.whatsapp, '94771234567');
+  assert.equal(ok(await a.call('/admin/money.bill.save', B)).bill.number, 'INV-0001'); assert.equal((await list()).bills.length, 1);                      // the same request twice
+  no(await a.call('/admin/money.pay', { key: 'pay-key-0001', bill: key, amount: 5001, method: 'Cash' }), 400, 'bad_request');
+  const many = await Promise.all(Array.from({ length: 6 }, (_, i) => a.call('/admin/money.pay', { key: 'pay-many-000' + i, bill: key, amount: 3000, method: 'Bank transfer' }))); assert.equal(many.filter(x => x.status === 200).length, 1);   // never more than the balance
+  ok(await a.call('/admin/money.pay', { key: 'pay-key-0002', bill: key, amount: 2000, method: 'Cash' })); assert.equal(ok(await a.call('/admin/money.pay', { key: 'pay-key-0002', bill: key, amount: 2000, method: 'Cash' })).bill.paid, 7000);
+  no(await a.call('/admin/money.bill.save', { ...B, id: key, items: [{ d: 'Logo', q: 1, p: 5000 }] }), 400, 'bad_request');                                 // less than what is paid
+  assert.equal(ok(await a.call('/admin/money.bill.save', { ...B, id: key, items: [{ d: 'Logo', q: 1, p: 9000 }], discount: 0 })).bill.total, 9000);
+  assert.equal((await list(0, 1)).bills.length, 1); assert.equal((await list(0, 1)).payments.length, 3);                                                    // unpaid bills always come
+  const p = (await list()).payments; assert.equal(ok(await a.call('/admin/money.pay.delete', { id: p[0].id })).bill.paid, 9000 - 2000 - p[0].amount);
+  for (const bad of [{ items: [] }, { items: [{ d: 'x', q: 0, p: 1 }] }, { items: [{ d: 'x', q: 1.5, p: 1 }] }, { items: [{ d: 'x', q: 1, p: -5 }] }, { discount: 1e6 }, { kind: 'x' }, { name: '' }, { paid: 9999 }, { items: [{ d: 'x', q: 1e5, p: 1e8 }] }]) no(await a.call('/admin/money.bill.save', { ...B, key: 'bill-key-0002', ...bad }), 400, 'bad_request');
+  assert.equal(ok(await a.call('/admin/money.bill.save', { ...B, key: 'bill-key-0003', paid: 0 })).bill.number, 'INV-0002');
+  ok(await a.call('/admin/money.bill.void', { id: 'bill-key-0003', void: true })); no(await a.call('/admin/money.pay', { key: 'pay-key-0009', bill: 'bill-key-0003', amount: 1 }), 400, 'bad_request'); assert.equal((await list(0, 1)).bills.length, 1);
+  const e = { id: 'expense-0001', amount: 1500, category: 'Printing', note: '', at: now }; ok(await a.call('/admin/money.expense.save', e)); ok(await a.call('/admin/money.expense.save', { ...e, amount: 1600 })); assert.deepEqual((await list()).expenses.map((x: any) => x.amount), [1600]);
+  assert.equal((await list()).setup.name, 'Aura Studio'); ok(await a.call('/admin/money.setup', { name: 'Aura Studio', bank: 'BOC 123' })); assert.equal((await list()).setup.bank, 'BOC 123'); assert.ok(ok(await a.call('/admin/money.people')).people.some((x: any) => x.name === B.name));
+  const c = await fresh(); for (const o of ['money.list', 'money.bill.save', 'money.setup']) assert.ok([401, 403].includes((await c.call('/admin/' + o, {})).status), o);                                      // customers and strangers
+});
 test('Backup and restore bring everything back', async () => {
   const no1 = await a.call('/admin/backup.tables', { password: pw('wrong') }); no(no1, 403, 'password'); const { tables } = ok(await a.call('/admin/backup.tables', { password: pw('correct horse battery') })), dump: Record<string, any[]> = {};
   for (const t of tables) { dump[t] = []; for (;;) { const r = ok(await a.call('/admin/backup.read', { table: t, offset: dump[t].length })).rows; dump[t].push(...r); if (!r.length) break; } }
@@ -218,7 +237,7 @@ test('Google Drive: wrong keys are refused, short failures are reported, and nob
   no(await c.call('/v1/thumbs', { docs: ['x'] }), 400, 'bad_request');
 });
 test('The fast page rule and the list rule always agree, in 400 random situations', async () => {
-  const { CAN_READ } = await import('../src/schema.ts'), e = makeEnv(), r = (s: string, ...v: any[]) => e.DB.raw.prepare(s).run(...v), { migrate } = await import('../src/core.ts'); try { await migrate(e); } catch { await migrate(e); }
+  const { CAN_READ } = await import('../src/schema.ts'), e = makeEnv(), r = (s: string, ...v: any[]) => e.DB.raw.prepare(s).run(...v), { migrate } = await import('../src/core.ts'); for (let i = 0; i < 9; i++) try { await migrate(e); break; } catch { /* one step for each request */ }
   r("INSERT INTO customers(id,code,name,created_at) VALUES('c','AS-1','x',1)"); for (const l of ['l1', 'l2']) r("INSERT INTO links(id,ref,customer_id,token_hash,token_enc,title,created_at) VALUES(?1,?1,'c',?1,'x','x',1)", l);
   for (let d = 0; d < 6; d++) r("INSERT INTO documents VALUES(?,'t','',NULL,'active','v',1,1)", 'd' + d); for (const p of ['p1', 'p2']) r("INSERT INTO packages VALUES(?,'p','','active',NULL,1,1)", p);
   let seed = 7, yes = 0; const rnd = (n: number) => (seed = (seed * 48271) % 2147483647) % n, flip = (t: string, a: string, b: string, x: string, y: string) => { if (!r(`DELETE FROM ${t} WHERE ${a}=? AND ${b}=?`, x, y).changes) r(`INSERT INTO ${t}(${a},${b}) VALUES(?,?)`, x, y); };

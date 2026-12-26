@@ -6,6 +6,9 @@ import { LuCheck, LuInfo, LuTriangleAlert, LuX } from 'react-icons/lu';
 const TZ = 'Asia/Colombo';
 export const date = (t?: number | null) => t ? new Intl.DateTimeFormat('en-GB', { timeZone: TZ, day: 'numeric', month: 'short', year: 'numeric' }).format(t) : '–';
 export const dateTime = (t?: number | null) => t ? new Intl.DateTimeFormat('en-GB', { timeZone: TZ, day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).format(t).replace(',', '') : '–';
+/* Sri Lanka time in the form used by date boxes, and back */
+export const toLocal = (t: number) => new Date(t + 19800000).toISOString().slice(0, 16);
+export const fromLocal = (s: string) => Date.parse(s + ':00Z') - 19800000;
 export const size = (b: number) => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : b < 1073741824 ? (b / 1048576).toFixed(1) + ' MB' : (b / 1073741824).toFixed(2) + ' GB';
 export const plural = (n: number, w: string) => `${n.toLocaleString('en')} ${w}${n === 1 ? '' : 's'}`;
 export function left(t: number, now = Date.now()) { const m = Math.max(0, Math.floor((t - now) / 6e4)), h = Math.floor(m / 60), d = Math.floor(h / 24); return m <= 0 ? 'Expired' : d >= 2 ? d + ' days left' : h >= 24 ? '1 day ' + (h - 24) + ' h left' : h ? `${h} h ${m % 60} min left` : m + ' min left'; }

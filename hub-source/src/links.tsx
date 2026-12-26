@@ -3,7 +3,8 @@ import { useMemo, useState } from 'react';
 import { LuBan, LuCheck, LuCopy, LuLogOut, LuMessageCircle, LuPause, LuPlay, LuRefreshCw, LuRotateCcw, LuSearch, LuTrash2, LuX } from 'react-icons/lu';
 import { ApiError } from './api.ts';
 import { call, refresh, useAsk, useList, type Cat, type Cust, type Doc, type Link, type Me, type Pack } from './store.ts';
-import { Busy, Field, Modal, Skeleton, ago, confirmBox, copy, date, dateTime, fail, plural, toast } from './ui.tsx';
+import { Busy, Field, Modal, Skeleton, ago, confirmBox, copy, date, dateTime, fail, plural, toast, fromLocal, toLocal } from './ui.tsx';
+export { fromLocal, toLocal };
 import { saveStrips } from './pdf.ts';
 
 const H = 36e5, D = 864e5;
@@ -11,8 +12,6 @@ export const TIMES: [string, number | null][] = [['1 hour', H], ['6 hours', 6 * 
 export const STATES: Record<string, string> = { not_activated: 'Not activated', pending: 'Pending approval', active: 'Active', expired: 'Expired', suspended: 'Suspended', revoked: 'Revoked' };
 export const Badge = ({ s, text }: { s: string; text?: string }) => <span className={'h-badge s-' + s}>{text || STATES[s] || s[0].toUpperCase() + s.slice(1)}</span>;
 /* <input type="datetime-local"> in Sri Lanka time, whatever the computer's time zone is */
-export const toLocal = (t: number) => new Date(t + 19800000).toISOString().slice(0, 16);
-export const fromLocal = (s: string) => Date.parse(s + ':00Z') - 19800000;
 
 export function DocPicker({ docs, cats, chosen, set, fixed }: { docs: Doc[]; cats: Cat[]; chosen: Set<string>; set: (s: Set<string>) => void; fixed?: (d: Doc) => string | null }) {
   const [q, setQ] = useState(''), [cat, setCat] = useState(''), list = docs.filter(d => d.status !== 'archived' && (!cat || d.category_id === cat) && d.title.toLowerCase().includes(q.toLowerCase())), all = list.length > 0 && list.every(d => chosen.has(d.id));

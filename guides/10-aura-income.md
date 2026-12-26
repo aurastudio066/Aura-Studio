@@ -11,7 +11,7 @@ Address: `https://aurastudio066.github.io/Aura-Studio/income/`. Sign in with you
 3. **Bill එකක්:** **New bill** → customer ගේ නම, වැඩේ, මිල. සල්ලි දීලා නම් **Paid in full**, නැත්නම් දුන්න ගාණ විතරක් දාන්න. **Make bill** ඔබපු ගමන් bill එකේ පින්තූරය හැදෙනවා.
    **Typing වැඩ:** **Typing** තෝරලා භාෂාව (Sinhala, English හරි Tamil) එකක් තෝරන්න. ඒකේ පිටු ගණනයි (Pages) පිටුවක මිලයි (One page) දාන්න. එකතුව ඉබේම හැදෙනවා. පළමු වතාවේ දාපු මිල මතක තියෙනවා. එක customer කෙනෙකුට විතරක් වෙනස් මිලක් දාන්නත් පුළුවන්; ඒක හැමදාටම ඕන නම් **Use this price next time too** tick කරන්න. Printing වගේ වෙන වැඩ **Add a line** එකෙන්.
 4. **Sample එක සහ bill එක යවන්න:** bill එකේ **Add sample** ඔබලා sample file එක දාලා **Send sample and bill**. ගෙවලා නැති bill එකේ රතු **NOT PAID** seal එක තියෙනවා. Phone එකේ පින්තූරයත් එක්කම යනවා. Computer එකේ පින්තූරය copy වෙලා chat එක open වෙනවා, `Ctrl+V` ඔබලා දාන්න. **JPG** සහ **PDF** විදියටත් ගන්න පුළුවන්.
-5. **සල්ලි ලැබුණාම:** bill එක open කරලා **Record a payment**. සම්පූර්ණයෙන් ගෙව්වම bill එක කොළ පාට **PAID** seal එකක් තියෙන **Receipt** එකක් වෙනවා. **Add original** ඔබලා original file එක දාලා **Send original and receipt**.
+5. **සල්ලි ලැබුණාම:** bill එක open කරලා **Record a payment**. සම්පූර්ණයෙන් ගෙව්වම bill එක රවුම් රතු **PAID, THANK YOU** seal එකක් තියෙන **Receipt** එකක් වෙනවා. **Add original** ඔබලා original file එක දාලා **Send original and receipt**.
 6. **වියදම්:** **Expenses → Add expense**.
 7. **මාසික report:** **Report → Download Excel**.
 8. **පහුගිය මාස වල ආදායම:** **⋮ → Paste a list of income**. මාසයේ නම, ඊළඟට පේළියකට එක ගාණ බැගින්. ඉස්සරහට `-` දැම්මොත් වියදමක්. එකම ලැයිස්තුව දෙපාරක් දැම්මත් දෙපාරක් ගණන් වෙන්නේ නෑ.

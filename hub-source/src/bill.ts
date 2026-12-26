@@ -3,7 +3,12 @@ import { date } from './ui.tsx';
 
 export interface Bill { id: string; number: string; name: string; whatsapp: string; kind: string; items: string; discount: number; total: number; issued_at: number; due_at: number | null; note: string; void: number; paid: number }
 export interface Pay { id: string; bill_id: string; amount: number; method: string; paid_at: number }
-export interface Setup { name: string; line: string; phone: string; email: string; bank: string; footer: string }
+export interface Setup { rates?: Partial<Record<Lang, number>>; name: string; line: string; phone: string; email: string; bank: string; footer: string }
+/* Typing is counted in pages for each language. The line on the bill is "Sinhala typing" or "Sinhala typing, Chemistry paper". */
+export type Lang = 'sinhala' | 'english' | 'tamil';
+export const LANGS: Record<Lang, string> = { sinhala: 'Sinhala', english: 'English', tamil: 'Tamil' };
+const TYPED = /^(Sinhala|English|Tamil) typing(?:, (.+))?$/;
+export const typed = (i: Item) => { const m = i.d.match(TYPED); return m && { lang: m[1].toLowerCase() as Lang, title: m[2] || '' }; };
 export interface Item { d: string; q: number; p: number }
 export const itemsOf = (b: Bill): Item[] => { try { return JSON.parse(b.items); } catch { return []; } };
 export const rs = (n: number) => 'Rs. ' + n.toLocaleString('en');
@@ -40,7 +45,7 @@ export async function drawBill(b: Bill, pays: Pay[], s: Setup): Promise<HTMLCanv
     y = Math.max(ny, fy) + 26;
 
     /* Lines */
-    const simple = items.every(i => i.q === 1), dw = simple ? 780 : 540; x.fillStyle = '#F6EEFF'; x.fillRect(M, y, R - M, 60); font(700, 25); put('Description', M + 24, y + 40, SOFT); if (!simple) { put('Qty', 760, y + 40, SOFT, 'right'); put('Price', 930, y + 40, SOFT, 'right'); } put('Amount', R - 24, y + 40, SOFT, 'right'); y += 60;
+    const pages = items.every(typed), simple = !pages && items.every(i => i.q === 1), dw = simple ? 780 : 540; x.fillStyle = '#F6EEFF'; x.fillRect(M, y, R - M, 60); font(700, 25); put('Description', M + 24, y + 40, SOFT); if (!simple) { put(pages ? 'Pages' : 'Qty', 760, y + 40, SOFT, 'right'); put(pages ? 'Per page' : 'Price', 930, y + 40, SOFT, 'right'); } put('Amount', R - 24, y + 40, SOFT, 'right'); y += 60;
     for (const i of items) { font(500, 29); const l = wrap(i.d, dw); let ly = y + 48; for (const t of l) { put(t, M + 24, ly); ly += 40; } if (!simple) { put(i.q.toLocaleString('en'), 760, y + 48, INK, 'right'); put(i.p.toLocaleString('en'), 930, y + 48, INK, 'right'); } font(700, 29); put((i.q * i.p).toLocaleString('en'), R - 24, y + 48, INK, 'right'); y = ly - 12; rule(y); y += 2; }
     y += 50;
 

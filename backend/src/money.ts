@@ -11,7 +11,7 @@ const when = (v: unknown, c: Call, name: string) => int(v ?? c.now, 0, c.now + 5
 const past = (v: unknown, c: Call, name: string) => int(v ?? c.now, 0, c.now + DAY, name);
 
 export const SETUP = { name: 'Aura Studio', line: '', phone: '074 367 9781', email: '', bank: '', footer: 'Thank you for choosing Aura Studio.' };
-async function setup(c: Call) { const r = await c.env.DB.prepare("SELECT value FROM settings WHERE key='bill'").first<{ value: string }>(); return { ...SETUP, ...(r ? JSON.parse(r.value) : {}) }; }
+async function setup(c: Call) { const r = (await c.env.DB.prepare("SELECT key,value FROM settings WHERE key IN ('bill','typing')").all<{ key: string; value: string }>()).results, get = (k: string) => { const x = r.find(v => v.key === k); return x ? JSON.parse(x.value) : {}; }; return { ...SETUP, ...get('bill'), rates: get('typing') }; }
 
 async function oneBill(c: Call, x: string) {
   const [b, p] = await c.env.DB.batch([c.env.DB.prepare(`SELECT b.*,${PAID} paid FROM bills b WHERE b.id=?`).bind(x), c.env.DB.prepare('SELECT * FROM bill_payments WHERE bill_id=? ORDER BY paid_at,rowid').bind(x)]);
@@ -86,6 +86,11 @@ export const money: Record<string, Op> = {
     const inn = read(c.data.income, false), out = read(c.data.spent, true), db = c.env.DB, get = "json_extract(value,'$.i'),json_extract(value,'$.m'),json_extract(value,'$.k'),json_extract(value,'$.n'),json_extract(value,'$.t') FROM json_each(?) WHERE 1";
     const r = await db.batch([db.prepare(`INSERT INTO other_income SELECT ${get} ON CONFLICT(id) DO NOTHING`).bind(inn), db.prepare(`INSERT INTO expenses SELECT ${get} ON CONFLICT(id) DO NOTHING`).bind(out)]), n = r[0].meta.changes + r[1].meta.changes;
     if (n) await log(c, a, 'income_list_added', n + ' line(s)').run(); return { added: n };
+  },
+  /* The usual price of one typed page in each language */
+  async 'money.rates'(c, a) {
+    const d = c.data, v = Object.fromEntries(['sinhala', 'english', 'tamil'].map(k => [k, int(d[k] ?? 0, 0, 1e6, 'Price for a page')]));
+    await c.env.DB.batch([c.env.DB.prepare("INSERT INTO settings VALUES('typing',?1) ON CONFLICT(key) DO UPDATE SET value=?1").bind(JSON.stringify(v)), log(c, a, 'settings_changed', 'typing prices')]); return { rates: v };
   },
   async 'money.setup'(c, a) {
     const d = c.data, v = { name: str(d.name, 60, 'Name', 1), line: str(d.line, 120, 'Address'), phone: str(d.phone, 40, 'Phone'), email: str(d.email, 100, 'Email'), bank: str(d.bank, 400, 'Bank details'), footer: str(d.footer, 200, 'Last line') };

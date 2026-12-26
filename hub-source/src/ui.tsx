@@ -85,8 +85,10 @@ export function useSeen<T extends Element>(margin = '300px'): [React.RefObject<T
   useEffect(() => { if (on || !r.current) return; const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { set(true); o.disconnect(); } }, { rootMargin: margin }); o.observe(r.current); return () => o.disconnect(); }, [on, margin]);
   return [r, on];
 }
+const themes = new Set<(t: 'dark' | 'light') => void>();                                    // every part of the page changes together
 export function useTheme(): [string, () => void] {
-  const [t, set] = useState(() => { try { return localStorage.getItem('aura-theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; } });
+  const [t, set] = useState<'dark' | 'light'>(() => { try { return localStorage.getItem('aura-theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; } });
+  useEffect(() => { themes.add(set); return () => { themes.delete(set); }; }, []);
   useEffect(() => { document.documentElement.dataset.theme = t; try { localStorage.setItem('aura-theme', t); } catch { /* private mode */ } }, [t]);
-  return [t, useCallback(() => set(x => x === 'dark' ? 'light' : 'dark'), [])];
+  return [t, useCallback(() => { const n = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; themes.forEach(f => f(n)); }, [])];
 }

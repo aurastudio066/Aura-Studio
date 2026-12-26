@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data: blob:; img-src 'self' blob: data:; connect-src 'self' https: http://localhost:*; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data: blob:; img-src 'self' blob: data:; connect-src 'self' https: http://localhost:*; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Aura Income</title>
 <!-- A private page. It is not linked from the website and asks search engines to stay away.
      The real protection is on the backend, which checks every request. -->
@@ -26,13 +26,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Manrope:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css?v=5">
 <link rel="stylesheet" href="../css/glass.css?v=14">
-<link rel="stylesheet" href="../secure/hub.css?v=a1fe6fb95d">
+<link rel="stylesheet" href="../secure/hub.css?v=c1cc3d70b3">
 </head>
 <body class="h-body">
 <div id="app"></div>
 <noscript><p style="padding:40px;text-align:center">Turn on JavaScript to use this page.</p></noscript>
 <script src="../data/site-config.js"></script>
 <script src="../data/hub-config.js"></script>
-<script type="module" src="../secure/income.js?v=f8de5376e6"></script>
+<script type="module" src="../secure/income.js?v=212ae277ac"></script>
 </body>
 </html>

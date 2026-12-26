@@ -2,6 +2,8 @@
 
 Address: `https://aurastudio066.github.io/Aura-Studio/income/`. Sign in with your admin email and password.
 
+**Income** සහ **Secure PDF** දැන් එකම app එකේ tabs දෙකක්. `/admin/` සහ `/income/` දෙකෙන්ම ඒ app එකම open වෙනවා. / Income and Secure PDF are two tabs of one app. Both addresses open it: `/income/` starts on Income, `/admin/` starts on the tab you used last.
+
 ## සිංහල
 
 1. **Icon එක දාගන්න:** computer එකේ උඩ **⋮ → Install as an app**. iPhone එකේ Safari **Share → Add to Home Screen**. Android එකේ Chrome menu එකෙන් **Install app**.
@@ -16,7 +18,7 @@ Address: `https://aurastudio066.github.io/Aura-Studio/income/`. Sign in with you
 
 Backup එකට මේවාත් අයිතියි: admin එකේ **Storage Management → Download backup**.
 
-Document admin එකත් app එකක් විදියට දාගන්න පුළුවන්: `/admin/` එකේ වම් menu එකේ **Install as an app**.
+Icon එකක් විතරක් ඇති: `/admin/` එකේ **Secure PDF** tab එකේ වම් menu එකේ **Install as an app**. Tabs දෙකම ඒකේ තියෙනවා.
 
 ## English
 

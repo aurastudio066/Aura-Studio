@@ -1,7 +1,7 @@
 /* Documents, upload, categories and packages. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LuArchive, LuArrowDown, LuArrowUp, LuDownload, LuFolderPlus, LuGrid2X2, LuLink, LuList, LuPackage, LuPencil, LuPlus, LuRefreshCw, LuSearch, LuTrash2, LuUpload, LuX } from 'react-icons/lu';
-import { call, refresh, useAsk, useList, type Cat, type Doc, type Me, type Pack } from './store.ts';
+import { call, refresh, useAsk, useList, type Cat, type Doc, type Me, type Pack, work } from './store.ts';
 import { Busy, Empty, Field, Modal, Skeleton, confirmBox, date, dateTime, download, fail, plural, size, toast, useSeen } from './ui.tsx';
 import { Badge, DocPicker, fromLocal, toLocal, type Preset } from './links.tsx';
 import { MAX, niceTitle, originalFile, process, type Item } from './pdf.ts';
@@ -47,7 +47,7 @@ function EditDoc({ drive, d, cats, onClose, share, del }: { drive: boolean; d: D
 
 /* ---------- Upload ---------- */
 let queue: Item[] = [], running = false, paint: () => void = () => {};                    // lives outside the page, so uploads go on while you use other pages
-export const uploading = () => running;
+export const uploading = () => running; work.uploading = uploading;
 async function runQueue(o: { category: string; publish: string; drive: boolean }) {
   if (running) return; running = true; paint(); let lock: any; try { lock = await (navigator as any).wakeLock?.request('screen'); } catch { /* not available */ }
   /* Four files side by side, but never more than about 120 MB in memory. */

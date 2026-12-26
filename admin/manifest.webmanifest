@@ -1,7 +1,7 @@
 {
   "name": "Aura Admin",
   "short_name": "Aura Admin",
-  "description": "Private documents, customers and links of Aura Studio",
+  "description": "Income and private documents of Aura Studio",
   "id": "/Aura-Studio/admin/",
   "start_url": "./",
   "scope": "./",

@@ -15,6 +15,7 @@ export interface Link { id: string; ref: string; title: string; status: string; 
 export const mine = (me: Me, password: string) => stretch(password, me.salt);
 export async function fresh(password: string) { if (password.length < 12) throw new Error('Use a password with at least 12 characters.'); if (new Set(password).size < 5) throw new Error('Choose a password that is harder to guess.'); const nextSalt = newSalt(); return { nextSalt, next: await stretch(password, nextSalt) }; }
 
+export const work = { uploading: () => false };                                             // the upload page tells the frame when files are still going up
 let me: Saved | undefined, ended: () => void = () => {};
 export const onEnded = (f: () => void) => { ended = f; };
 export async function restoreSession() { me = await saved.get('admin'); return !!me?.session && (me.expiresAt || 0) > Date.now(); }

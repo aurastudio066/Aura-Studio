@@ -2,6 +2,8 @@
 
 Address: `https://aurastudio066.github.io/Aura-Studio/admin/` (bookmark it; there is no link to it on the website)
 
+The documents are on the **Secure PDF** tab at the top. Bills and income are on the **Income** tab (guide 10).
+
 ## සිංහල: මුල සිට අග දක්වා
 
 1. **Upload Documents**: PDF 35ම එකවර ඇදලා දාන්න. Category එක තෝරලා **Upload** ඔබන්න. ඉවර වෙනකන් පිටුව වහන්න එපා. Failed වුණොත් **Retry** ඔබන්න, නැවතුණු තැනින් පටන් ගන්නවා.

@@ -207,6 +207,15 @@ test('Aura Income: bills, part payments, no double entries, expenses', async () 
   assert.equal((await list()).setup.name, 'Aura Studio'); ok(await a.call('/admin/money.setup', { name: 'Aura Studio', bank: 'BOC 123' })); assert.equal((await list()).setup.bank, 'BOC 123'); assert.ok(ok(await a.call('/admin/money.people')).people.some((x: any) => x.name === B.name));
   const c = await fresh(); for (const o of ['money.list', 'money.bill.save', 'money.setup']) assert.ok([401, 403].includes((await c.call('/admin/' + o, {})).status), o);                                      // customers and strangers
 });
+test('Income without a bill: single amounts, and a list that never counts twice', async () => {
+  const y = new Date().getUTCFullYear() - 1, at = Date.UTC(y, 9, 21), all = async () => ok(await a.call('/admin/money.list', { from: Date.UTC(y, 0, 1), to: Date.UTC(y + 1, 0, 1) }));
+  const list = { income: [{ id: `imp-${y}-10-5000-1`, amount: 5000, kind: 'social', note: 'page manage', at }, { id: `imp-${y}-10-4510-1`, amount: 4510, kind: 'earlier', note: '', at }], spent: [{ id: `imp-${y}-10-3500-1x`, amount: 3500, category: 'Paper checking', note: '', at }] };
+  assert.equal(ok(await a.call('/admin/money.other.import', list)).added, 3); assert.equal(ok(await a.call('/admin/money.other.import', list)).added, 0);
+  assert.equal(ok(await a.call('/admin/money.other.import', { income: [...list.income, { ...list.income[0], id: `imp-${y}-10-5000-2` }], spent: [] })).added, 1);
+  let l = await all(); assert.equal(l.other.reduce((s: number, x: any) => s + x.amount, 0), 14510); assert.deepEqual(l.expenses.map((x: any) => x.amount), [3500]); assert.equal(l.first, at);
+  for (const x of [{ amount: 0 }, { amount: -5 }, { amount: 1.5 }, { kind: 'x' }, { id: 'a' }, { at: Date.now() + 9e8 }]) no(await a.call('/admin/money.other.import', { income: [{ ...list.income[0], id: 'imp-bad-0001', ...x }], spent: [] }), 400, 'bad_request');
+  const e = { id: 'other-0001', amount: 700, kind: 'typing', note: 'x', at }; ok(await a.call('/admin/money.other.save', e)); ok(await a.call('/admin/money.other.save', { ...e, amount: 800 })); l = await all(); assert.equal(l.other.find((x: any) => x.id === e.id).amount, 800); ok(await a.call('/admin/money.other.delete', { id: e.id })); assert.equal((await all()).other.length, 3);
+});
 test('Backup and restore bring everything back', async () => {
   const no1 = await a.call('/admin/backup.tables', { password: pw('wrong') }); no(no1, 403, 'password'); const { tables } = ok(await a.call('/admin/backup.tables', { password: pw('correct horse battery') })), dump: Record<string, any[]> = {};
   for (const t of tables) { dump[t] = []; for (;;) { const r = ok(await a.call('/admin/backup.read', { table: t, offset: dump[t].length })).rows; dump[t].push(...r); if (!r.length) break; } }

@@ -66,10 +66,15 @@ CREATE INDEX bill_payments_at ON bill_payments(paid_at);
 CREATE TABLE expenses (id TEXT PRIMARY KEY, amount INTEGER NOT NULL, category TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', spent_at INTEGER NOT NULL);
 CREATE INDEX expenses_at ON expenses(spent_at);
 `;
-export const MIGRATIONS: string[] = [V1, V2, V3];
+/* Money that came in without a bill, such as the total of an earlier month */
+const V4 = `
+CREATE TABLE other_income (id TEXT PRIMARY KEY, amount INTEGER NOT NULL, kind TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', received_at INTEGER NOT NULL);
+CREATE INDEX other_income_at ON other_income(received_at);
+`;
+export const MIGRATIONS: string[] = [V1, V2, V3, V4];
 /* The same rule as the link_access view, for one document. It reads only a few rows, which matters because
    it runs for every page. Change both together; the tests check both. */
 export const CAN_READ = (link: string, doc: string) => `(EXISTS(SELECT 1 FROM documents cd WHERE cd.id=${doc} AND cd.status='active' AND cd.version_id IS NOT NULL) AND NOT EXISTS(SELECT 1 FROM link_excluded ce WHERE ce.link_id=${link} AND ce.document_id=${doc})
  AND (EXISTS(SELECT 1 FROM link_documents cl WHERE cl.link_id=${link} AND cl.document_id=${doc}) OR EXISTS(SELECT 1 FROM link_packages cp JOIN packages ck ON ck.id=cp.package_id JOIN package_documents cx ON cx.package_id=ck.id AND cx.document_id=${doc} WHERE cp.link_id=${link} AND ck.status='active' AND (ck.expires_at IS NULL OR ck.expires_at > CAST(unixepoch('subsec')*1000 AS INTEGER)))))`;
 /* Parents before children: the order used by backup and restore. */
-export const BACKUP_TABLES = ['settings', 'counters', 'strips', 'categories', 'documents', 'document_versions', 'document_pages', 'drive_files', 'thumbs', 'packages', 'package_documents', 'customers', 'links', 'link_packages', 'link_documents', 'link_excluded', 'devices', 'views', 'progress', 'bookmarks', 'payments', 'bills', 'bill_payments', 'expenses', 'usage', 'activity'];
+export const BACKUP_TABLES = ['settings', 'counters', 'strips', 'categories', 'documents', 'document_versions', 'document_pages', 'drive_files', 'thumbs', 'packages', 'package_documents', 'customers', 'links', 'link_packages', 'link_documents', 'link_excluded', 'devices', 'views', 'progress', 'bookmarks', 'payments', 'bills', 'bill_payments', 'expenses', 'other_income', 'usage', 'activity'];

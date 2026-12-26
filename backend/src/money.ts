@@ -31,8 +31,9 @@ export const money: Record<string, Op> = {
     const some = `SELECT b.id FROM bills b WHERE (b.issued_at>=?1 AND b.issued_at<?2) OR (b.void=0 AND b.total>${PAID}) UNION SELECT q.bill_id FROM bill_payments q WHERE q.paid_at>=?1 AND q.paid_at<?2`;
     const r = await db.batch([db.prepare(`SELECT b.*,${PAID} paid FROM bills b WHERE b.id IN (${some}) ORDER BY b.issued_at DESC,b.number DESC`).bind(f, t), db.prepare(`SELECT * FROM bill_payments WHERE bill_id IN (${some}) ORDER BY paid_at,rowid`).bind(f, t),
       db.prepare('SELECT * FROM expenses WHERE spent_at>=? AND spent_at<? ORDER BY spent_at DESC,id').bind(f, t), db.prepare('SELECT p.id,p.amount,p.method,p.note,p.paid_at,c.name FROM payments p JOIN customers c ON c.id=p.customer_id WHERE p.paid_at>=? AND p.paid_at<? ORDER BY p.paid_at').bind(f, t),
-      db.prepare('SELECT MIN(t) t FROM (SELECT MIN(issued_at) t FROM bills UNION ALL SELECT MIN(paid_at) FROM bill_payments UNION ALL SELECT MIN(spent_at) FROM expenses UNION ALL SELECT MIN(paid_at) FROM payments)')]);
-    return { bills: r[0].results, payments: r[1].results, expenses: r[2].results, hub: r[3].results, first: (r[4].results[0] as any).t, setup: await setup(c) };
+      db.prepare('SELECT MIN(t) t FROM (SELECT MIN(issued_at) t FROM bills UNION ALL SELECT MIN(paid_at) FROM bill_payments UNION ALL SELECT MIN(spent_at) FROM expenses UNION ALL SELECT MIN(paid_at) FROM payments UNION ALL SELECT MIN(received_at) FROM other_income)'),
+      db.prepare('SELECT * FROM other_income WHERE received_at>=? AND received_at<? ORDER BY received_at DESC,id').bind(f, t)]);
+    return { bills: r[0].results, payments: r[1].results, expenses: r[2].results, hub: r[3].results, first: (r[4].results[0] as any).t, other: r[5].results, setup: await setup(c) };
   },
   async 'money.bill'(c) { return oneBill(c, id(c.data.id)); },
   async 'money.people'(c) { return { people: (await c.env.DB.prepare("SELECT name,MAX(whatsapp) whatsapp FROM (SELECT name,whatsapp FROM customers UNION ALL SELECT name,whatsapp FROM bills) GROUP BY name ORDER BY name LIMIT 2000").all()).results }; },
@@ -74,6 +75,18 @@ export const money: Record<string, Op> = {
     await c.env.DB.batch([c.env.DB.prepare('INSERT INTO expenses VALUES(?1,?2,?3,?4,?5) ON CONFLICT(id) DO UPDATE SET amount=?2,category=?3,note=?4,spent_at=?5').bind(id(d.id), amount, cat, str(d.note, 300, 'Note'), past(d.at, c, 'Date')), log(c, a, 'expense_saved', `${cat}, Rs. ${amount}`)]); return {};
   },
   async 'money.expense.delete'(c, a) { const r = await c.env.DB.prepare('DELETE FROM expenses WHERE id=? RETURNING amount,category').bind(id(c.data.id)).first(); if (r) await log(c, a, 'expense_deleted', `${r.category}, Rs. ${r.amount}`).run(); return {}; },
+  async 'money.other.save'(c, a) {
+    const d = c.data, amount = int(d.amount, 1, MAX, 'Amount'), kind = pick(d.kind, [...KINDS, 'earlier'] as const, 'Kind of work');
+    await c.env.DB.batch([c.env.DB.prepare('INSERT INTO other_income VALUES(?1,?2,?3,?4,?5) ON CONFLICT(id) DO UPDATE SET amount=?2,kind=?3,note=?4,received_at=?5').bind(id(d.id), amount, kind, str(d.note, 300, 'Note'), past(d.at, c, 'Date')), log(c, a, 'income_saved', `Rs. ${amount}`)]); return {};
+  },
+  async 'money.other.delete'(c, a) { const r = await c.env.DB.prepare('DELETE FROM other_income WHERE id=? RETURNING amount').bind(id(c.data.id)).first(); if (r) await log(c, a, 'income_deleted', 'Rs. ' + r.amount).run(); return {}; },
+  /* Many amounts at once, from a pasted list. Each line has a fixed id, so the same list can be sent again without counting twice. */
+  async 'money.other.import'(c, a) {
+    const read = (v: unknown, cat: boolean) => { if (!Array.isArray(v) || v.length > 200) throw bad('Add up to 200 lines at a time.'); return JSON.stringify(v.map(x => ({ i: id(x?.id), m: int(x?.amount, 1, MAX, 'Amount'), k: cat ? str(x?.category, 60, 'Category', 1) : pick(x?.kind, [...KINDS, 'earlier'] as const, 'Kind of work'), n: str(x?.note, 300, 'Note'), t: past(x?.at, c, 'Date') }))); };
+    const inn = read(c.data.income, false), out = read(c.data.spent, true), db = c.env.DB, get = "json_extract(value,'$.i'),json_extract(value,'$.m'),json_extract(value,'$.k'),json_extract(value,'$.n'),json_extract(value,'$.t') FROM json_each(?) WHERE 1";
+    const r = await db.batch([db.prepare(`INSERT INTO other_income SELECT ${get} ON CONFLICT(id) DO NOTHING`).bind(inn), db.prepare(`INSERT INTO expenses SELECT ${get} ON CONFLICT(id) DO NOTHING`).bind(out)]), n = r[0].meta.changes + r[1].meta.changes;
+    if (n) await log(c, a, 'income_list_added', n + ' line(s)').run(); return { added: n };
+  },
   async 'money.setup'(c, a) {
     const d = c.data, v = { name: str(d.name, 60, 'Name', 1), line: str(d.line, 120, 'Address'), phone: str(d.phone, 40, 'Phone'), email: str(d.email, 100, 'Email'), bank: str(d.bank, 400, 'Bank details'), footer: str(d.footer, 200, 'Last line') };
     await c.env.DB.batch([c.env.DB.prepare("INSERT INTO settings VALUES('bill',?1) ON CONFLICT(key) DO UPDATE SET value=?1").bind(JSON.stringify(v)), log(c, a, 'settings_changed', 'bill')]); return { setup: v };

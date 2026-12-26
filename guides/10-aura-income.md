@@ -7,10 +7,11 @@ Address: `https://aurastudio066.github.io/Aura-Studio/income/`. Sign in with you
 1. **Icon එක දාගන්න:** computer එකේ උඩ **⋮ → Install as an app**. iPhone එකේ Safari **Share → Add to Home Screen**. Android එකේ Chrome menu එකෙන් **Install app**.
 2. **පළමු වතාවට:** **⋮ → Details on your bills** එකේ phone number එකයි bank account එකයි දාන්න. Bank විස්තර පේන්නේ ගෙවලා ඉවර නැති bills වල විතරයි.
 3. **Bill එකක්:** **New bill** → customer ගේ නම, වැඩේ, මිල. සල්ලි දීලා නම් **Paid in full**, නැත්නම් දුන්න ගාණ විතරක් දාන්න. **Make bill** ඔබපු ගමන් bill එකේ පින්තූරය හැදෙනවා.
-4. **යවන්න:** **Send on WhatsApp**. Phone එකේ පින්තූරයත් එක්කම යනවා. Computer එකේ පින්තූරය copy වෙලා chat එක open වෙනවා, `Ctrl+V` ඔබලා දාන්න. **JPG** සහ **PDF** විදියටත් ගන්න පුළුවන්.
-5. **ඉතුරු සල්ලි ලැබුණාම:** bill එක open කරලා **Record a payment**. සම්පූර්ණයෙන් ගෙව්වම bill එක **Receipt** එකක් වෙනවා.
+4. **Sample එක සහ bill එක යවන්න:** bill එකේ **Add sample** ඔබලා sample file එක දාලා **Send sample and bill**. ගෙවලා නැති bill එකේ රතු **NOT PAID** seal එක තියෙනවා. Phone එකේ පින්තූරයත් එක්කම යනවා. Computer එකේ පින්තූරය copy වෙලා chat එක open වෙනවා, `Ctrl+V` ඔබලා දාන්න. **JPG** සහ **PDF** විදියටත් ගන්න පුළුවන්.
+5. **සල්ලි ලැබුණාම:** bill එක open කරලා **Record a payment**. සම්පූර්ණයෙන් ගෙව්වම bill එක කොළ පාට **PAID** seal එකක් තියෙන **Receipt** එකක් වෙනවා. **Add original** ඔබලා original file එක දාලා **Send original and receipt**.
 6. **වියදම්:** **Expenses → Add expense**.
 7. **මාසික report:** **Report → Download Excel**.
+8. **පහුගිය මාස වල ආදායම:** **⋮ → Paste a list of income**. මාසයේ නම, ඊළඟට පේළියකට එක ගාණ බැගින්. ඉස්සරහට `-` දැම්මොත් වියදමක්. එකම ලැයිස්තුව දෙපාරක් දැම්මත් දෙපාරක් ගණන් වෙන්නේ නෑ.
 
 Backup එකට මේවාත් අයිතියි: admin එකේ **Storage Management → Download backup**.
 

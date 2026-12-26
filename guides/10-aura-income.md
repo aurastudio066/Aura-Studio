@@ -14,6 +14,8 @@ Address: `https://aurastudio066.github.io/Aura-Studio/income/`. Sign in with you
 
 Backup එකට මේවාත් අයිතියි: admin එකේ **Storage Management → Download backup**.
 
+Document admin එකත් app එකක් විදියට දාගන්න පුළුවන්: `/admin/` එකේ වම් menu එකේ **Install as an app**.
+
 ## English
 
 - The app needs the internet. The data is in the same private Cloudflare database as the document hub.

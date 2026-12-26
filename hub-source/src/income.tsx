@@ -5,6 +5,7 @@ import { LuBanknote, LuChartColumn, LuCheck, LuChevronLeft, LuChevronRight, LuEl
 import { balance, billPdf, billText, drawBill, itemsOf, picture, rs, settled, type Bill, type Item, type Pay, type Setup } from './bill.ts';
 import { Bars, Columns } from './charts.tsx';
 import { Entry } from './gate.tsx';
+import { useInstall } from './install.ts';
 import { call, signOut, steady, useAsk } from './store.ts';
 import { Busy, Empty, Field, Modal, Skeleton, confirmBox, date, download, fail, fromLocal, plural, toLocal, toast, useTheme } from './ui.tsx';
 import { sumOf, workbook, type Cell } from './xlsx.ts';
@@ -21,11 +22,6 @@ const day = (t: number) => toLocal(t).slice(0, 10), month = (t: number) => +toLo
 const add = (l: { amount: number }[]) => l.reduce((s, x) => s + x.amount, 0), short = (n: number) => n >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? +(n / 1e3).toFixed(1) + 'k' : String(n);
 const late = (b: Bill) => balance(b) > 0 && !!b.due_at && day(b.due_at) < day(Date.now());
 const State = ({ b }: { b: Bill }) => { const [s, t] = b.void ? ['draft', 'Cancelled'] : settled(b) ? ['p-paid', 'Paid'] : late(b) ? ['p-unpaid', 'Late'] : b.paid ? ['p-partial', 'Part paid'] : ['p-partial', 'Not paid']; return <span className={'h-badge s-' + s}>{t}</span>; };
-
-/* Chrome and Edge offer to install the page as an app. The offer is kept for the button in the menu. */
-let offer: any = null; const wake = new Set<() => void>();
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; wake.forEach(f => f()); }); addEventListener('appinstalled', () => { offer = null; wake.forEach(f => f()); });
-function useOffer() { const [, t] = useState(0); useEffect(() => { const f = () => t(x => x + 1); wake.add(f); return () => { wake.delete(f); }; }, []); return offer; }
 
 function App() {
   const now = Date.now(), read = () => { const h = location.hash.slice(1); return TABS.some(t => t[0] === h) ? h : 'home'; }, [tab, setTab] = useState(read), [y, setY] = useState(year(now)), [m, setM] = useState(month(now));
@@ -135,7 +131,7 @@ function SetupForm({ s, onClose, done }: { s: Setup; onClose: () => void; done: 
   return <Modal title="Details on your bills" onClose={onClose} foot={<Busy disabled={!v.name.trim()} go={async () => { await call('money.setup', v); toast('Saved. New pictures use these details.'); done(); }}>Save</Busy>}><div className="a-form"><Field label="Business name"><input value={v.name} maxLength={60} onChange={f('name')} /></Field><Field label="Phone"><input value={v.phone} maxLength={40} onChange={f('phone')} /></Field><Field label="Email"><input value={v.email} maxLength={100} onChange={f('email')} /></Field><Field label="Address or city"><input value={v.line} maxLength={120} onChange={f('line')} /></Field><Field wide label="Bank details" hint="Shown only on bills that are not fully paid"><textarea rows={4} maxLength={400} placeholder={'Bank and branch\nAccount name\nAccount number'} value={v.bank} onChange={f('bank')} /></Field><Field wide label="Last line"><input value={v.footer} maxLength={200} onChange={f('footer')} /></Field></div></Modal>;
 }
 function Menu({ onClose, details }: { onClose: () => void; details: () => void }) {
-  const [theme, flip] = useTheme(), can = useOffer(), app = matchMedia('(display-mode: standalone)').matches, ios = /iPhone|iPad/.test(navigator.userAgent);
-  return <Modal title="More" onClose={onClose}><div className="i-menu">{!app && can && <button onClick={async () => { onClose(); can.prompt(); }}><LuMonitorDown /><span>Install as an app<small>Puts an Aura Income icon on this computer or phone</small></span></button>}{!app && !can && <p className="a-note">{ios ? 'To get an icon on your phone: tap Share in Safari, then Add to Home Screen.' : 'To get an icon: open the browser menu, then choose Install or Add to Home screen.'}</p>}<button onClick={details}><LuPencil /><span>Details on your bills<small>Phone, bank account and the last line</small></span></button><button onClick={flip}><LuSunMoon /><span>{theme === 'dark' ? 'Use light colours' : 'Use dark colours'}</span></button><a href="../admin/"><LuLayoutDashboard /><span>Open the document admin</span></a><button onClick={async () => { await signOut(); location.reload(); }}><LuX /><span>Sign out</span></button></div></Modal>;
+  const [theme, flip] = useTheme(), can = useInstall(), app = matchMedia('(display-mode: standalone)').matches, ios = /iPhone|iPad/.test(navigator.userAgent);
+  return <Modal title="More" onClose={onClose}><div className="i-menu">{!app && can && <button onClick={() => { onClose(); can(); }}><LuMonitorDown /><span>Install as an app<small>Puts an Aura Income icon on this computer or phone</small></span></button>}{!app && !can && <p className="a-note">{ios ? 'To get an icon on your phone: tap Share in Safari, then Add to Home Screen.' : 'To get an icon: open the browser menu, then choose Install or Add to Home screen.'}</p>}<button onClick={details}><LuPencil /><span>Details on your bills<small>Phone, bank account and the last line</small></span></button><button onClick={flip}><LuSunMoon /><span>{theme === 'dark' ? 'Use light colours' : 'Use dark colours'}</span></button><a href="../admin/"><LuLayoutDashboard /><span>Open the document admin</span></a><button onClick={async () => { await signOut(); location.reload(); }}><LuX /><span>Sign out</span></button></div></Modal>;
 }
 createRoot(document.getElementById('app')!).render(<Entry name="Aura Income">{() => <App />}</Entry>);

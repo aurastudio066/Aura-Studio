@@ -1,0 +1,23 @@
+{
+  "name": "Aura Admin",
+  "short_name": "Aura Admin",
+  "description": "Private documents, customers and links of Aura Studio",
+  "id": "/Aura-Studio/admin/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10002B",
+  "theme_color": "#10002B",
+  "icons": [
+    {
+      "src": "../images/logo/icon-admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../images/logo/icon-admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -22,6 +22,26 @@ const INK = '#10002B', SOFT = '#5C4A73', RULE = '#D9C8EA', DEEP = '#5A189A', W =
 let logo: Promise<HTMLImageElement | null> | undefined;
 const getLogo = () => logo ||= new Promise(y => { const i = new Image(); i.onload = () => y(i); i.onerror = () => { logo = undefined; y(null); }; i.src = '../images/logo/aura-studio-primary-ink.svg'; });
 
+/* The round PAID seal: a toothed edge, the business name and THANK YOU around it, the bill number and the day of the payment inside.
+   It is drawn alone, twice as large, so that the worn places can be cut out of the ink. The same bill always gets the same seal. */
+function paidSeal(name: string, number: string, day: string): HTMLCanvasElement {
+  const c = document.createElement('canvas'), x = c.getContext('2d')!, line = (r: number, w: number) => { x.lineWidth = w; x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke(); };
+  c.width = c.height = 700; x.scale(2, 2); x.translate(175, 175); x.fillStyle = x.strokeStyle = '#E00A1C'; x.textAlign = 'center'; x.lineJoin = 'round';
+  x.beginPath(); for (let i = 0; i <= 720; i++) { const t = i * Math.PI / 360, r = 160 + 8 * Math.cos(36 * t); x.lineTo(r * Math.sin(t), -r * Math.cos(t)); } x.closePath(); x.arc(0, 0, 141, 0, Math.PI * 2, true); x.fill(); line(134, 4.5); line(92, 4);
+  /* Words on the ring. The rest of the ring gets dots, but not where PAID crosses it. */
+  const ring = (text: string, mid: number, dir: 1 | -1) => { let px = 24; const wide = () => { x.font = `700 ${px}px ${BODY}`; return [...text].map(k => (x.measureText(k).width + 2.5) / 112); }; let step = wide(); const sum = () => step.reduce((a, k) => a + k, 0); while (sum() > 2.1 && px > 11) { px--; step = wide(); }
+    const all = sum(); let at = mid - dir * all / 2; [...text].forEach((k, i) => { at += dir * step[i] / 2; x.save(); x.rotate(dir === 1 ? at : at - Math.PI); x.fillText(k, 0, dir === 1 ? -113 + px * .36 : 113 + px * .36); x.restore(); at += dir * step[i] / 2; });
+    for (const side of [-1, 1]) for (let a = all / 2 + .17; a < 1.17; a += .17) { const t = mid + side * a; x.beginPath(); x.arc(113 * Math.sin(t), -113 * Math.cos(t), 3.6, 0, 7); x.fill(); } };
+  ring(name.toUpperCase(), 0, 1); ring('THANK YOU', Math.PI, -1);
+  x.globalCompositeOperation = 'destination-out'; x.fillRect(-126, -46, 252, 92); x.globalCompositeOperation = 'source-over';
+  x.font = `700 100px ${BODY}`; const w = x.measureText('PAID').width; x.save(); x.scale(232 / w, 1); x.lineWidth = 5; x.fillText('PAID', 0, 36); x.strokeText('PAID', 0, 36); x.restore();
+  x.font = `700 17px ${BODY}`; x.fillText(number, 0, -56); if (day) x.fillText(day, 0, 68);
+  /* Worn ink */
+  let n = [...number].reduce((h, k) => Math.imul(h ^ k.charCodeAt(0), 16777619), 2166136261); const rnd = () => { n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+  x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 150; i++) { const X = rnd() * 340 - 170, Y = Math.round(rnd() * 9) * 36 - 162 + rnd() * 16, L = 5 + rnd() * 24, H = .5 + rnd() * 1.7; if (Math.abs(X) < 75 && Math.abs(Y) > 46 && Math.abs(Y) < 78) continue; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + L * .4, Y - H); x.lineTo(X + L, Y + H * .3); x.lineTo(X + L * .55, Y + H); x.fill(); }
+  return c;
+}
+
 export async function drawBill(b: Bill, pays: Pay[], s: Setup): Promise<HTMLCanvasElement> {
   const items = itemsOf(b), all = [b.name, b.note, s.name, s.line, s.bank, s.footer, ...items.map(i => i.d)].join(' ') + 'Rs. 0123456789';
   await Promise.race([Promise.allSettled([[600, HEAD], [500, HEAD], [400, BODY], [500, BODY], [700, BODY]].map(([w, f]) => document.fonts.load(`${w} 30px ${f}`, all))), new Promise(r => setTimeout(r, 4000))]);
@@ -54,7 +74,7 @@ export async function drawBill(b: Bill, pays: Pay[], s: Setup): Promise<HTMLCanv
     const sum = (k: string, v: string, strong = false) => { font(strong ? 700 : 500, strong ? 32 : 28); put(k, 700, y, strong ? INK : SOFT); put(v, R - 24, y, INK, 'right'); y += strong ? 54 : 46; };
     if (b.discount) { sum('Subtotal', (b.total + b.discount).toLocaleString('en')); sum('Discount', '-' + b.discount.toLocaleString('en')); } sum('Total', rs(b.total), true); if (b.paid && !settled(b)) sum('Paid', rs(b.paid));
     x.fillStyle = b.void ? SOFT : settled(b) ? '#14693C' : DEEP; x.beginPath(); x.roundRect(660, y - 20, R - 660, 92, 14); x.fill(); font(600, 34, HEAD);
-    if (b.void) put('Cancelled', (660 + R) / 2, y + 38, '#fff', 'center'); else if (settled(b)) put('Paid in full', (660 + R) / 2, y + 38, '#fff', 'center'); else { put('To pay', 692, y + 38, '#fff'); put(rs(balance(b)), R - 28, y + 38, '#fff', 'right'); } const after = Math.max(y + 72, b.void ? 0 : top + 262);
+    if (b.void) put('Cancelled', (660 + R) / 2, y + 38, '#fff', 'center'); else if (settled(b)) put('Paid in full', (660 + R) / 2, y + 38, '#fff', 'center'); else { put('To pay', 692, y + 38, '#fff'); put(rs(balance(b)), R - 28, y + 38, '#fff', 'right'); } const after = Math.max(y + 72, b.void ? 0 : top + (settled(b) ? 296 : 262));
 
     /* Payments, bank and note, on the left where there is room */
     let py = after - (b.void ? 0 : 150); py = Math.max(py, after + 60);
@@ -64,14 +84,11 @@ export async function drawBill(b: Bill, pays: Pay[], s: Setup): Promise<HTMLCanv
 
     /* The seal, like a rubber stamp on paper, in the empty space beside the sums */
     const word = seal(b); if (word) {
-      const color = word === 'PAID' ? '#0B7A3E' : word === 'NOT PAID' ? '#C0182F' : '#B45309', last = pays.reduce((t, p) => Math.max(t, p.paid_at), 0);
-      x.save(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = 0.82; x.translate(352, top + 104); x.rotate(-0.17); x.strokeStyle = x.fillStyle = color; x.textAlign = 'center';
-      if (word === 'PAID') {
-        x.lineWidth = 9; x.beginPath(); x.arc(0, 0, 146, 0, 7); x.stroke(); x.lineWidth = 3; for (const r of [132, 94]) { x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke(); }
-        font(700, 25); const ring = (t: string, mid: number, dir: 1 | -1) => { const ch = [...t], step = ch.map(k => (x.measureText(k).width + 5) / 113), all = step.reduce((s, k) => s + k, 0); let at = mid - dir * all / 2; for (let i = 0; i < ch.length; i++) { at += dir * step[i] / 2; x.save(); x.rotate(at); x.translate(0, dir === 1 ? -104 : 122); x.fillText(ch[i], 0, 0); x.restore(); at += dir * step[i] / 2; } };
-        ring(s.name.toUpperCase().slice(0, 24), 0, 1); ring(b.number, 0, -1);
-        x.save(); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = '#fff'; x.fillRect(-168, -47, 336, 94); x.restore(); x.lineWidth = 6; x.strokeRect(-165, -44, 330, 88); font(700, 68, HEAD); x.fillText('PAID', 0, last ? 8 : 24); if (last) { font(700, 23); x.fillText(date(last), 0, 34); }
-      } else { font(700, 68, HEAD); const w = x.measureText(word).width + 64; x.lineWidth = 9; x.beginPath(); x.roundRect(-w / 2, -60, w, 120, 14); x.stroke(); x.lineWidth = 3; x.beginPath(); x.roundRect(-w / 2 + 12, -48, w - 24, 96, 8); x.stroke(); x.fillText(word, 0, 24); }
+      const last = pays.reduce((t, p) => Math.max(t, p.paid_at), 0);
+      x.save(); x.globalCompositeOperation = 'multiply'; x.translate(352, top + (word === 'PAID' ? 126 : 104));
+      if (word === 'PAID') { x.globalAlpha = 0.92; x.rotate(-0.24); x.drawImage(paidSeal(s.name, b.number, last ? date(last) : ''), -175, -175, 350, 350); }
+      else { x.globalAlpha = 0.82; x.rotate(-0.17); x.strokeStyle = x.fillStyle = word === 'NOT PAID' ? '#C0182F' : '#B45309'; x.textAlign = 'center';
+        font(700, 68, HEAD); const w = x.measureText(word).width + 64; x.lineWidth = 9; x.beginPath(); x.roundRect(-w / 2, -60, w, 120, 14); x.stroke(); x.lineWidth = 3; x.beginPath(); x.roundRect(-w / 2 + 12, -48, w - 24, 96, 8); x.stroke(); x.fillText(word, 0, 24); }
       x.restore();
     }
 
